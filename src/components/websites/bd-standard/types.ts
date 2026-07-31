@@ -219,14 +219,30 @@ export function resolveWebsiteData(
       hotline: parsedIdentity.hotline || config.hotline || '০৩১-২৮৬৩০৫৫ / ০১৭৮৮-৩২৬৩৩৩',
       email: parsedIdentity.email || config.email || 'info@eduangon.edu.bd',
       logoUrl: parsedIdentity.logoUrl || '',
-      bannerUrl: parsedIdentity.bannerUrl || '',
+      bannerUrl:
+        parsedIdentity.bannerUrl ||
+        `/images/websites/hero/${
+          cat === 'kg-school'
+            ? 'kg-campus.jpg'
+            : cat === 'college'
+              ? 'college-campus.jpg'
+              : cat === 'coaching'
+                ? 'coaching-hall.jpg'
+                : cat === 'alia-madrasah'
+                  ? 'alia-madrasah.jpg'
+                  : cat === 'qawmi-madrasah'
+                    ? 'qawmi-madrasah.jpg'
+                    : cat === 'modern-islamic'
+                      ? 'modern-islamic.jpg'
+                      : 'high-school-campus.jpg'
+        }`,
     },
     messages: {
       chairmanNameBn: parsedMessages.chairmanNameBn || 'আলহাজ্ব মো. রেজাউল করিম চৌধুরী',
       chairmanNameEn: parsedMessages.chairmanNameEn || 'Alhaj Md. Rezaul Karim Chowdhury',
       chairmanTitleBn: parsedMessages.chairmanTitleBn || 'সভাপতি, পরিচালনা পর্ষদ',
       chairmanTitleEn: parsedMessages.chairmanTitleEn || 'Chairman, Governing Body',
-      chairmanPhoto: parsedMessages.chairmanPhoto || '',
+      chairmanPhoto: parsedMessages.chairmanPhoto || '/images/websites/people/chairman-male.jpg',
       chairmanMsgBn:
         parsedMessages.chairmanMsgBn ||
         'শিক্ষার্থীদের নৈতিক চরিত্র গঠন, ডিজিটাল প্রযুক্তি ব্যবহারে দক্ষতা অর্জন এবং জাতীয় শিক্ষাক্রমের আলোকে মানসম্মত পাঠদান নিশ্চিত করাই আমাদের মূল লক্ষ্য।',
@@ -238,7 +254,11 @@ export function resolveWebsiteData(
       headTitleBn: parsedMessages.headTitleBn || 'প্রধান শিক্ষক / অধ্যক্ষ',
       headTitleEn: parsedMessages.headTitleEn || config.head_title || 'Principal / Headmaster',
       headQualBn: parsedMessages.headQualBn || 'এম.এসসি (পদার্থবিজ্ঞান), বি.এড',
-      headPhoto: parsedMessages.headPhoto || '',
+      headPhoto:
+        parsedMessages.headPhoto ||
+        (cat === 'qawmi-madrasah' || cat === 'alia-madrasah'
+          ? '/images/websites/people/ustad-scholar.jpg'
+          : '/images/websites/people/principal-male.jpg'),
       headMsgBn:
         parsedMessages.headMsgBn ||
         'আধুনিক বিজ্ঞান ল্যাব, ডিজিটাল উপস্থিতি এবং অভিভাবকদের সাথে নিবিড় যোগাযোগের মাধ্যমে আমরা প্রতিটি শিক্ষার্থীকে আগামীর নেতৃত্বের জন্য প্রস্তুত করছি।',

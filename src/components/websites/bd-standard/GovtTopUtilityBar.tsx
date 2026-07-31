@@ -1,8 +1,9 @@
 'use client';
 
 import React from 'react';
-import { Calendar, ShieldCheck, PhoneCall, Languages } from 'lucide-react';
+import { ShieldCheck, PhoneCall, Languages } from 'lucide-react';
 import { Lang, WebsiteIdentity } from './types';
+import { LiveDateTimeBar } from './LiveDateTimeBar';
 
 export function GovtTopUtilityBar({
   identity,
@@ -16,15 +17,8 @@ export function GovtTopUtilityBar({
   return (
     <div className="w-full bg-[#150A29] text-slate-100 border-b border-purple-800/60 text-xs py-2 relative z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-center justify-between gap-2">
-        {/* Left: Bangla / Hijri / Gregorian Date */}
-        <div className="flex items-center gap-2 text-center lg:text-left font-bn text-[13px] text-purple-100">
-          <Calendar className="w-3.5 h-3.5 text-[#FF8C4B] shrink-0" />
-          <span>
-            {lang === 'bn'
-              ? 'সোমবার, ৩০ নভেম্বর ২০২৬ | ১৫ অগ্রহায়ণ ১৪৩৩ বঙ্গাব্দ | ১৯ জমাদিউস সানি ১৪৪৮ হিজরি'
-              : 'Monday, 30 Nov 2026 | 15 Agrahayan 1433 BS | 19 Jumada al-Thani 1448 AH'}
-          </span>
-        </div>
+        {/* Left: Live Ticking Clock + Bangla / Hijri / Gregorian Date */}
+        <LiveDateTimeBar lang={lang} />
 
         {/* Right: EIIN, Hotline & Language Switcher */}
         <div className="flex flex-wrap items-center justify-center gap-2.5">

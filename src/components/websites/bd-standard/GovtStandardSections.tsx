@@ -182,10 +182,14 @@ export function ApaCitizenCharterSection({ lang }: { lang: Lang }) {
 
 export function PhotoGallerySection({ lang }: { lang: Lang }) {
   const photos = [
-    { bn: 'বার্ষিক ক্রীড়া ও পুরস্কার বিতরণী', en: 'Annual Sports & Prize Giving', bg: 'from-purple-700 to-indigo-900' },
-    { bn: 'শেখ রাসেল ডিজিটাল ল্যাব', en: 'Digital ICT & Robotics Lab', bg: 'from-violet-700 to-purple-900' },
-    { bn: 'বিজ্ঞান মেলা ও অলিম্পিয়াড ২০২৬', en: 'Science Fair & Olympiad 2026', bg: 'from-emerald-700 to-teal-900' },
-    { bn: 'মহান বিজয় দিবস ও সাংস্কৃতিক অনুষ্ঠান', en: 'Victory Day & Cultural Program', bg: 'from-amber-600 to-orange-800' },
+    { src: '/images/websites/gallery/science-lab.jpg', bn: 'আধুনিক বিজ্ঞান গবেষণাগার', en: 'Science Research Lab' },
+    { src: '/images/websites/gallery/ict-lab.jpg', bn: 'শেখ রাসেল ডিজিটাল ল্যাব', en: 'Digital ICT & Robotics Lab' },
+    { src: '/images/websites/gallery/library-study.jpg', bn: 'কেন্দ্রীয় একাডেমিক লাইব্রেরি', en: 'Central Academic Library' },
+    { src: '/images/websites/gallery/sports-day.jpg', bn: 'বার্ষিক ক্রীড়া ও মাঠ', en: 'Annual Sports & Campus' },
+    { src: '/images/websites/gallery/prize-giving.jpg', bn: 'পুরস্কার বিতরণী ও সংবর্ধনা', en: 'Prize Giving Ceremony' },
+    { src: '/images/websites/gallery/cultural-event.jpg', bn: 'সাংস্কৃতিক অনুষ্ঠান', en: 'Cultural Program' },
+    { src: '/images/websites/gallery/scouts-bncc.jpg', bn: 'বিএনসিসি ও স্কাউটস', en: 'BNCC & Scouts Parade' },
+    { src: '/images/websites/gallery/mosque-prayer.jpg', bn: 'ক্যাম্পাস মসজিদ ও নৈতিক শিক্ষা', en: 'Campus Mosque & Moral Care' },
   ];
   return (
     <div id="gallery" className="bg-white rounded-2xl border border-purple-200 p-5 shadow-sm">
@@ -198,10 +202,17 @@ export function PhotoGallerySection({ lang }: { lang: Lang }) {
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {photos.map((p) => (
           <div
-            key={p.en}
-            className={`rounded-xl bg-gradient-to-br ${p.bg} text-white p-4 aspect-[4/3] flex items-end shadow-sm`}
+            key={p.src}
+            className="group relative rounded-xl overflow-hidden aspect-[4/3] border border-purple-100 shadow-sm bg-slate-100"
           >
-            <p className="font-bn text-xs font-bold leading-snug">{lang === 'bn' ? p.bn : p.en}</p>
+            <img
+              src={p.src}
+              alt={lang === 'bn' ? p.bn : p.en}
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#150A29]/85 via-transparent to-transparent flex items-end p-3">
+              <p className="font-bn text-xs font-bold text-white leading-snug">{lang === 'bn' ? p.bn : p.en}</p>
+            </div>
           </div>
         ))}
       </div>

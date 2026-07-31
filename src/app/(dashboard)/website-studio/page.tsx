@@ -17,7 +17,9 @@ import {
   Users,
   BarChart3,
   SlidersHorizontal,
+  Image as ImageIcon,
 } from 'lucide-react';
+import { LOCAL_WEBSITE_IMAGES } from '@/lib/website-images';
 import { useEdition } from '@/context/EditionContext';
 import {
   WEBSITE_CATEGORIES,
@@ -134,6 +136,9 @@ export default function WebsiteStudioPage() {
   const [newTeacherDesig, setNewTeacherDesig] = useState('');
   const [newLinkLabel, setNewLinkLabel] = useState('');
   const [newLinkUrl, setNewLinkUrl] = useState('');
+  const [imagePickerTarget, setImagePickerTarget] = useState<
+    null | 'logoUrl' | 'bannerUrl' | 'chairmanPhoto' | 'headPhoto'
+  >(null);
 
   useEffect(() => {
     let active = true;
@@ -487,13 +492,41 @@ export default function WebsiteStudioPage() {
                 </div>
                 <div>
                   <label className="block text-xs font-bold text-slate-600 mb-1">লোগো / ক্রেস্ট URL (Optional)</label>
-                  <input
-                    type="text"
-                    value={identity.logoUrl || ''}
-                    onChange={(e) => setIdentity({ ...identity, logoUrl: e.target.value })}
-                    placeholder="https://..."
-                    className="input-field text-sm"
-                  />
+                  <div className="flex gap-2">
+                    <input
+                      type="text"
+                      value={identity.logoUrl || ''}
+                      onChange={(e) => setIdentity({ ...identity, logoUrl: e.target.value })}
+                      placeholder="/images/websites/..."
+                      className="input-field text-sm flex-1"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setImagePickerTarget('logoUrl')}
+                      className="px-3 py-2 rounded-xl bg-[#F3E8FF] text-[#6D28D9] text-xs font-bold inline-flex items-center gap-1 shrink-0"
+                    >
+                      <ImageIcon className="w-3.5 h-3.5" /> গ্যালারি
+                    </button>
+                  </div>
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-slate-600 mb-1">হিরো ব্যানার ছবি</label>
+                  <div className="flex gap-2">
+                    <input
+                      type="text"
+                      value={identity.bannerUrl || ''}
+                      onChange={(e) => setIdentity({ ...identity, bannerUrl: e.target.value })}
+                      placeholder="/images/websites/hero/..."
+                      className="input-field text-sm flex-1"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setImagePickerTarget('bannerUrl')}
+                      className="px-3 py-2 rounded-xl bg-[#F3E8FF] text-[#6D28D9] text-xs font-bold inline-flex items-center gap-1 shrink-0"
+                    >
+                      <ImageIcon className="w-3.5 h-3.5" /> গ্যালারি
+                    </button>
+                  </div>
                 </div>
               </div>
             )}
@@ -501,7 +534,16 @@ export default function WebsiteStudioPage() {
             {activeTab === 'messages' && (
               <div className="space-y-4 font-bn">
                 <div className="p-3.5 rounded-xl bg-[#F8F7FC] border border-purple-100 space-y-2.5">
-                  <p className="text-xs font-bold text-[#6D28D9]">সভাপতির বাণী (Chairman)</p>
+                  <div className="flex items-center justify-between">
+                    <p className="text-xs font-bold text-[#6D28D9]">সভাপতির বাণী (Chairman)</p>
+                    <button
+                      type="button"
+                      onClick={() => setImagePickerTarget('chairmanPhoto')}
+                      className="text-[11px] font-bold text-[#6D28D9] underline"
+                    >
+                      ছবি পরিবর্তন
+                    </button>
+                  </div>
                   <input
                     type="text"
                     value={messages.chairmanNameBn}
@@ -518,7 +560,16 @@ export default function WebsiteStudioPage() {
                 </div>
 
                 <div className="p-3.5 rounded-xl bg-[#F8F7FC] border border-purple-100 space-y-2.5">
-                  <p className="text-xs font-bold text-[#6D28D9]">প্রধান শিক্ষক / অধ্যক্ষ / মুহতামিমের বাণী</p>
+                  <div className="flex items-center justify-between">
+                    <p className="text-xs font-bold text-[#6D28D9]">প্রধান শিক্ষক / অধ্যক্ষ / মুহতামিমের বাণী</p>
+                    <button
+                      type="button"
+                      onClick={() => setImagePickerTarget('headPhoto')}
+                      className="text-[11px] font-bold text-[#6D28D9] underline"
+                    >
+                      ছবি পরিবর্তন
+                    </button>
+                  </div>
                   <input
                     type="text"
                     value={messages.headNameBn}
@@ -768,6 +819,45 @@ export default function WebsiteStudioPage() {
           </div>
         </div>
       </div>
+
+      {/* Local South Asian Image Picker Modal */}
+      {imagePickerTarget && (
+        <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl max-w-3xl w-full p-6 shadow-2xl border border-purple-200 space-y-4 max-h-[85vh] overflow-y-auto">
+            <div className="flex items-center justify-between">
+              <h3 className="font-bn font-bold text-lg text-[#150A29]">
+                স্থানীয় ফটো গ্যালারি থেকে ছবি নির্বাচন করুন (South Asian Institutional Photos)
+              </h3>
+              <button
+                type="button"
+                onClick={() => setImagePickerTarget(null)}
+                className="px-3 py-1 rounded-lg bg-slate-100 text-xs font-bold"
+              >
+                বন্ধ করুন
+              </button>
+            </div>
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+              {LOCAL_WEBSITE_IMAGES.map((img) => (
+                <button
+                  key={img.url}
+                  type="button"
+                  onClick={() => {
+                    if (imagePickerTarget === 'logoUrl') setIdentity({ ...identity, logoUrl: img.url });
+                    if (imagePickerTarget === 'bannerUrl') setIdentity({ ...identity, bannerUrl: img.url });
+                    if (imagePickerTarget === 'chairmanPhoto') setMessages({ ...messages, chairmanPhoto: img.url });
+                    if (imagePickerTarget === 'headPhoto') setMessages({ ...messages, headPhoto: img.url });
+                    setImagePickerTarget(null);
+                  }}
+                  className="group rounded-xl overflow-hidden border border-purple-100 hover:border-[#6D28D9] text-left bg-[#F8F7FC]"
+                >
+                  <img src={img.url} alt={img.label} className="w-full h-24 object-cover group-hover:scale-105 transition-transform" />
+                  <p className="p-2 text-[11px] font-medium text-slate-700 truncate">{img.label}</p>
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Mandatory Footer */}
       <div className="pt-4 border-t border-purple-100 text-center text-xs text-slate-600 font-bn">
