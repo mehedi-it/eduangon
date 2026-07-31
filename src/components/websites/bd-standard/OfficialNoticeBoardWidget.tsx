@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { Megaphone, FileText, Calendar, X, ChevronRight } from 'lucide-react';
 import { Lang } from './types';
 import { WebsiteNoticeItem } from '../WebsiteShared';
+import { EditableRegion } from '../EditableRegion';
 
 export function OfficialNoticeBoardWidget({
   notices,
@@ -18,7 +19,8 @@ export function OfficialNoticeBoardWidget({
   const visibleNotices = showAll ? notices : notices.slice(0, 5);
 
   return (
-    <div id="notices" className="bg-white rounded-2xl border-2 border-purple-200 overflow-hidden shadow-sm">
+    <EditableRegion panel="notices" fieldId="notices" label="নোটিশ বোর্ড" position="top-right">
+      <div id="notices" className="bg-white rounded-2xl border-2 border-purple-200 overflow-hidden shadow-sm">
       <div className="bg-[#6D28D9] text-white px-5 py-3 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <Megaphone className="w-5 h-5 text-[#FF8C4B]" />
@@ -105,6 +107,7 @@ export function OfficialNoticeBoardWidget({
           </div>
         </div>
       )}
-    </div>
+      </div>
+    </EditableRegion>
   );
 }

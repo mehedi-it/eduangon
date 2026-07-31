@@ -3,6 +3,7 @@
 import React from 'react';
 import { ExternalLink, PhoneCall, ShieldAlert, Building2, GraduationCap } from 'lucide-react';
 import { Lang, GovtLinkItem } from './types';
+import { EditableRegion } from '../EditableRegion';
 
 const MINISTRY_LINKS: GovtLinkItem[] = [
   { labelBn: 'শিক্ষা মন্ত্রণালয় (MoE)', labelEn: 'Ministry of Education', url: 'https://moedu.gov.bd', group: 'ministry' },
@@ -48,86 +49,90 @@ export function GovtAndBoardLinksSidebar({
   return (
     <div className="space-y-6">
       {showGovtLinks && (
-        <>
-          {/* Ministries & Directorates */}
-          <div className="bg-white rounded-2xl border border-purple-200 overflow-hidden shadow-sm">
-            <div className="bg-[#6D28D9] text-white px-4 py-2.5 flex items-center gap-2">
-              <Building2 className="w-4 h-4 text-[#FF8C4B]" />
-              <h3 className="font-bn font-bold text-sm">
-                {lang === 'bn' ? 'মন্ত্রণালয় ও অধিদপ্তর' : 'Ministries & Directorates'}
-              </h3>
+        <EditableRegion panel="govt-links" fieldId="govtLinks" label="সরকারি ও শিক্ষা বোর্ড লিংক" position="top-right">
+          <div className="space-y-6">
+            {/* Ministries & Directorates */}
+            <div className="bg-white rounded-2xl border border-purple-200 overflow-hidden shadow-sm">
+              <div className="bg-[#6D28D9] text-white px-4 py-2.5 flex items-center gap-2">
+                <Building2 className="w-4 h-4 text-[#FF8C4B]" />
+                <h3 className="font-bn font-bold text-sm">
+                  {lang === 'bn' ? 'মন্ত্রণালয় ও অধিদপ্তর' : 'Ministries & Directorates'}
+                </h3>
+              </div>
+              <ul className="divide-y divide-purple-50 p-2">
+                {allMinistry.map((link) => (
+                  <li key={link.url + link.labelEn}>
+                    <a
+                      href={link.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-xs font-bn font-medium text-slate-700 hover:bg-[#F3E8FF] hover:text-[#6D28D9] transition-colors"
+                    >
+                      <span>{lang === 'bn' ? link.labelBn : link.labelEn}</span>
+                      <ExternalLink className="w-3.5 h-3.5 shrink-0 text-[#6D28D9]" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <ul className="divide-y divide-purple-50 p-2">
-              {allMinistry.map((link) => (
-                <li key={link.url + link.labelEn}>
-                  <a
-                    href={link.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-xs font-bn font-medium text-slate-700 hover:bg-[#F3E8FF] hover:text-[#6D28D9] transition-colors"
-                  >
-                    <span>{lang === 'bn' ? link.labelBn : link.labelEn}</span>
-                    <ExternalLink className="w-3.5 h-3.5 shrink-0 text-[#6D28D9]" />
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
 
-          {/* Education Boards & E-Services */}
-          <div className="bg-white rounded-2xl border border-purple-200 overflow-hidden shadow-sm">
-            <div className="bg-[#5B21B6] text-white px-4 py-2.5 flex items-center gap-2">
-              <GraduationCap className="w-4 h-4 text-[#FF8C4B]" />
-              <h3 className="font-bn font-bold text-sm">
-                {lang === 'bn' ? 'শিক্ষা বোর্ড ও ই-সেবা' : 'Education Boards & e-Services'}
-              </h3>
+            {/* Education Boards & E-Services */}
+            <div className="bg-white rounded-2xl border border-purple-200 overflow-hidden shadow-sm">
+              <div className="bg-[#5B21B6] text-white px-4 py-2.5 flex items-center gap-2">
+                <GraduationCap className="w-4 h-4 text-[#FF8C4B]" />
+                <h3 className="font-bn font-bold text-sm">
+                  {lang === 'bn' ? 'শিক্ষা বোর্ড ও ই-সেবা' : 'Education Boards & e-Services'}
+                </h3>
+              </div>
+              <ul className="divide-y divide-purple-50 p-2">
+                {allBoard.map((link) => (
+                  <li key={link.url + link.labelEn}>
+                    <a
+                      href={link.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-xs font-bn font-medium text-slate-700 hover:bg-[#F3E8FF] hover:text-[#6D28D9] transition-colors"
+                    >
+                      <span>{lang === 'bn' ? link.labelBn : link.labelEn}</span>
+                      <ExternalLink className="w-3.5 h-3.5 shrink-0 text-[#6D28D9]" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <ul className="divide-y divide-purple-50 p-2">
-              {allBoard.map((link) => (
-                <li key={link.url + link.labelEn}>
-                  <a
-                    href={link.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-xs font-bn font-medium text-slate-700 hover:bg-[#F3E8FF] hover:text-[#6D28D9] transition-colors"
-                  >
-                    <span>{lang === 'bn' ? link.labelBn : link.labelEn}</span>
-                    <ExternalLink className="w-3.5 h-3.5 shrink-0 text-[#6D28D9]" />
-                  </a>
-                </li>
-              ))}
-            </ul>
           </div>
-        </>
+        </EditableRegion>
       )}
 
       {/* Emergency Hotlines Banner (333 / 999 / 109 / 106 / 102) */}
       {showEmergency && (
-        <div className="bg-gradient-to-br from-[#150A29] to-[#4C1D95] text-white rounded-2xl border border-purple-700 p-4 shadow-md space-y-3">
-          <div className="flex items-center gap-2 border-b border-white/15 pb-2">
-            <ShieldAlert className="w-5 h-5 text-[#FF8C4B]" />
-            <h3 className="font-bn font-bold text-sm">
-              {lang === 'bn' ? 'জাতীয় জরুরি হটলাইন' : 'National Emergency Hotlines'}
-            </h3>
+        <EditableRegion panel="services" fieldId="emergency" label="জরুরি হটলাইন" position="top-right">
+          <div className="bg-gradient-to-br from-[#150A29] to-[#4C1D95] text-white rounded-2xl border border-purple-700 p-4 shadow-md space-y-3">
+            <div className="flex items-center gap-2 border-b border-white/15 pb-2">
+              <ShieldAlert className="w-5 h-5 text-[#FF8C4B]" />
+              <h3 className="font-bn font-bold text-sm">
+                {lang === 'bn' ? 'জাতীয় জরুরি হটলাইন' : 'National Emergency Hotlines'}
+              </h3>
+            </div>
+            <div className="grid grid-cols-1 gap-2">
+              {EMERGENCY_HOTLINES.map((h) => (
+                <a
+                  key={h.en}
+                  href={`tel:${h.en}`}
+                  className="flex items-center justify-between px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 transition-colors"
+                >
+                  <span className="font-bn text-xs text-purple-100">
+                    {lang === 'bn' ? h.labelBn : h.labelEn}
+                  </span>
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-[#FF8C4B] text-white font-bn font-bold text-xs">
+                    <PhoneCall className="w-3 h-3" />
+                    {lang === 'bn' ? h.code : h.en}
+                  </span>
+                </a>
+              ))}
+            </div>
           </div>
-          <div className="grid grid-cols-1 gap-2">
-            {EMERGENCY_HOTLINES.map((h) => (
-              <a
-                key={h.en}
-                href={`tel:${h.en}`}
-                className="flex items-center justify-between px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 transition-colors"
-              >
-                <span className="font-bn text-xs text-purple-100">
-                  {lang === 'bn' ? h.labelBn : h.labelEn}
-                </span>
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-[#FF8C4B] text-white font-bn font-bold text-xs">
-                  <PhoneCall className="w-3 h-3" />
-                  {lang === 'bn' ? h.code : h.en}
-                </span>
-              </a>
-            ))}
-          </div>
-        </div>
+        </EditableRegion>
       )}
     </div>
   );

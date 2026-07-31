@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { ChevronDown, Menu, X } from 'lucide-react';
 import { Lang } from './types';
+import { EditableRegion } from '../EditableRegion';
 
 interface NavGroup {
   labelBn: string;
@@ -67,7 +68,8 @@ export function BilingualNavMenu({ lang }: { lang: Lang }) {
   ];
 
   return (
-    <nav className="sticky top-0 z-40 w-full bg-white border-b border-purple-200 shadow-sm">
+    <EditableRegion panel="header" fieldId="nav" label="ন্যাভিগেশন মেনু" position="top-right">
+      <nav className="sticky top-0 z-40 w-full bg-white border-b border-purple-200 shadow-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between">
         {/* Desktop Dropdown Menu */}
         <div className="hidden lg:flex items-center gap-1">
@@ -174,6 +176,7 @@ export function BilingualNavMenu({ lang }: { lang: Lang }) {
           ))}
         </div>
       )}
-    </nav>
+      </nav>
+    </EditableRegion>
   );
 }

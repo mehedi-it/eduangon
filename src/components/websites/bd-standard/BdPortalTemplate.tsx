@@ -8,6 +8,7 @@ import {
   AdmitCardWidget,
   BkashDonationWidget,
 } from '../WebsiteShared';
+import { EditableRegion } from '../EditableRegion';
 import { Lang, resolveWebsiteData } from './types';
 import { GovtTopUtilityBar } from './GovtTopUtilityBar';
 import { OfficialGovtBannerHeader } from './OfficialGovtBannerHeader';
@@ -98,36 +99,38 @@ export function BdPortalTemplate({
         </div>
 
         {/* Interactive D1 Forms (Online Admission, Results, Admit Card, bKash/Zakat) */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {data.toggles.onlineAdmission && (
-            <OnlineAdmissionWidget
+        <EditableRegion panel="services" fieldId="onlineAdmission" label="অনলাইন সেবা ও ফি" position="top-right">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            {data.toggles.onlineAdmission && (
+              <OnlineAdmissionWidget
+                tenantId={config.tenant_id}
+                title={lang === 'bn' ? 'অনলাইন ভর্তি আবেদন ২০২৬' : 'Online Admission Application 2026'}
+                titleBn="সরাসরি ক্লাউডফ্লেয়ার ডি১ ডাটাবেসে সংরক্ষিত"
+              />
+            )}
+            {data.toggles.resultLookup && (
+              <ResultLookupWidget
+                tenantId={config.tenant_id}
+                title={lang === 'bn' ? 'পরীক্ষা ও ওএমআর ফলাফল অনুসন্ধান' : 'Exam & OMR Result Lookup'}
+                titleBn="রোল নম্বর দিয়ে তাৎক্ষণিক মার্কশিট দেখুন"
+              />
+            )}
+            <AdmitCardWidget tenantId={config.tenant_id} />
+            <BkashDonationWidget
               tenantId={config.tenant_id}
-              title={lang === 'bn' ? 'অনলাইন ভর্তি আবেদন ২০২৬' : 'Online Admission Application 2026'}
-              titleBn="সরাসরি ক্লাউডফ্লেয়ার ডি১ ডাটাবেসে সংরক্ষিত"
+              mode={data.toggles.zakatBox ? 'lillah' : 'tuition'}
+              title={
+                data.toggles.zakatBox
+                  ? lang === 'bn'
+                    ? 'যাকাত, সদকা ও লিল্লাহ বোর্ডিং অনুদান'
+                    : 'Zakat, Sadaqah & Lillah Boarding Donation'
+                  : lang === 'bn'
+                    ? 'বিকাশে মাসিক বেতন ও পরীক্ষার ফি পরিশোধ'
+                    : 'bKash Monthly Tuition & Exam Fee'
+              }
             />
-          )}
-          {data.toggles.resultLookup && (
-            <ResultLookupWidget
-              tenantId={config.tenant_id}
-              title={lang === 'bn' ? 'পরীক্ষা ও ওএমআর ফলাফল অনুসন্ধান' : 'Exam & OMR Result Lookup'}
-              titleBn="রোল নম্বর দিয়ে তাৎক্ষণিক মার্কশিট দেখুন"
-            />
-          )}
-          <AdmitCardWidget tenantId={config.tenant_id} />
-          <BkashDonationWidget
-            tenantId={config.tenant_id}
-            mode={data.toggles.zakatBox ? 'lillah' : 'tuition'}
-            title={
-              data.toggles.zakatBox
-                ? lang === 'bn'
-                  ? 'যাকাত, সদকা ও লিল্লাহ বোর্ডিং অনুদান'
-                  : 'Zakat, Sadaqah & Lillah Boarding Donation'
-                : lang === 'bn'
-                  ? 'বিকাশে মাসিক বেতন ও পরীক্ষার ফি পরিশোধ'
-                  : 'bKash Monthly Tuition & Exam Fee'
-            }
-          />
-        </div>
+          </div>
+        </EditableRegion>
 
         <ContactComplaintSection data={data} lang={lang} />
       </main>

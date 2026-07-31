@@ -26,6 +26,7 @@ import {
   OnlineAdmissionWidget,
   BkashDonationWidget,
 } from '../WebsiteShared';
+import { EditableRegion } from '../EditableRegion';
 
 type Category =
   | 'kg-school'
@@ -61,7 +62,8 @@ export function CategoryHeroAndFeature({
     return lang === 'bn' ? `প্রাথমিক শ্রেণি (${age - 5}ম শ্রেণি)` : `Primary Grade (Class ${age - 5})`;
   };
 
-  // ==================== 1. KG SCHOOL ====================
+  const renderContent = () => {
+    // ==================== 1. KG SCHOOL ====================
   if (category === 'kg-school') {
     if (layoutNumber === 1) {
       return (
@@ -586,5 +588,12 @@ export function CategoryHeroAndFeature({
         ))}
       </div>
     </section>
+    );
+  };
+
+  return (
+    <EditableRegion panel="hero" fieldId="hero" label="হিরো ব্যানার ও স্লাইডার" position="top-right">
+      {renderContent()}
+    </EditableRegion>
   );
 }

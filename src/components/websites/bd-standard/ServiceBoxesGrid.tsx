@@ -11,6 +11,7 @@ import {
   ArrowRight,
 } from 'lucide-react';
 import { Lang } from './types';
+import { EditableRegion } from '../EditableRegion';
 
 export function ServiceBoxesGrid({ lang }: { lang: Lang }) {
   const boxes = [
@@ -83,7 +84,8 @@ export function ServiceBoxesGrid({ lang }: { lang: Lang }) {
   ];
 
   return (
-    <div id="services" className="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <EditableRegion panel="services" fieldId="services" label="সেবা ও লিংক বক্স" position="top-right">
+      <div id="services" className="grid grid-cols-1 md:grid-cols-2 gap-6">
       {boxes.map((box) => {
         const IconComp = box.icon;
         return (
@@ -113,6 +115,7 @@ export function ServiceBoxesGrid({ lang }: { lang: Lang }) {
           </div>
         );
       })}
-    </div>
+      </div>
+    </EditableRegion>
   );
 }
