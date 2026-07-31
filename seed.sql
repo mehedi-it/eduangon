@@ -205,7 +205,38 @@ INSERT OR IGNORE INTO website_configs (
 
 INSERT OR IGNORE INTO website_notices (id, tenant_id, title, title_bn, category, published_date, is_pinned) VALUES
 ('wn-01', 'tenant-school-01', 'Annual Science Fair & ICT Olympiad 2026', 'বার্ষিক বিজ্ঞান মেলা ও আইসিটি অলিম্পিয়াড ২০২৬', 'academic', '2026-07-30', 1),
-('wn-02', 'tenant-school-01', 'Half-Yearly Exam Admit Card Collection', 'অর্ধবার্ষিক পরীক্ষার প্রবেশপত্র সংগ্রহ', 'exam', '2026-07-28', 0),
-('wn-03', 'tenant-madrasa-01', 'New Hifz & Kitab Department Admission Open', 'নতুন হিফজ ও কিতাব বিভাগে ভর্তি চলছে', 'admission', '2026-07-30', 1),
-('wn-04', 'tenant-madrasa-01', 'Special Dua & Zakat Iftar Mahfil', 'বিশেষ দোয়া ও যাকাত ফান্ড প্রতিবেদন', 'lillah', '2026-07-27', 0),
+('wn-02', 'tenant-school-01', 'Half-Yearly Exam Admit Card Collection', 'অর্ধবার্ষিক পরীক্ষার প্রবেশপত্র সংগ্রহ বিজ্ঞপ্তি', 'exam', '2026-07-28', 0),
+('wn-03', 'tenant-madrasa-01', 'New Hifz & Kitab Department Admission Open', 'নতুন হিফজ ও কিতাব বিভাগে ভর্তি চলছে (১৪৪৮ হিজরি)', 'admission', '2026-07-30', 1),
+('wn-04', 'tenant-madrasa-01', 'Special Dua & Zakat Iftar Mahfil', 'বিশেষ দোয়া ও যাকাত ফান্ড বার্ষিক প্রতিবেদন', 'lillah', '2026-07-27', 0),
 ('wn-05', 'tenant-coaching-01', 'Weekly OMR Model Test #14 Central Merit List', 'সাপ্তাহিক ওএমআর মডেল টেস্ট #১৪ কেন্দ্রীয় মেধাতালিকা', 'result', '2026-07-30', 1);
+
+INSERT OR IGNORE INTO website_sections (
+  tenant_id, identity_json, messages_json, committee_json, teachers_json, stats_json, visibility_toggles_json
+) VALUES
+(
+  'tenant-school-01',
+  '{"nameBn":"চট্টগ্রাম মিউনিসিপ্যাল মডেল স্কুল এন্ড কলেজ","nameEn":"Chattogram Municipal Model School & College","sloganBn":"শিক্ষা, শৃঙ্খলা ও নৈতিকতার আলোকবর্তিকা","sloganEn":"Beacon of Education, Discipline & Morality","established":"১৮৮০ খ্রি.","upazilaDistrictBn":"চকবাজার, চট্টগ্রাম","upazilaDistrictEn":"Chawkbazar, Chattogram","eiin":"১০৪২৮৫","instituteCode":"৪২১৫","mpoCode":"২৩০৪১২০","hotline":"০৩১-২৮৬৩০৫৫ / ০১৭৮৮-৩২৬৩৩৩","email":"info@cmms.edu.bd"}',
+  '{"chairmanNameBn":"আলহাজ্ব মো. রেজাউল করিম চৌধুরী","chairmanNameEn":"Alhaj Md. Rezaul Karim Chowdhury","chairmanTitleBn":"সভাপতি, পরিচালনা পর্ষদ","chairmanTitleEn":"Chairman, Governing Body","chairmanMsgBn":"চট্টগ্রাম সিটি কর্পোরেশন পরিচালিত এই ঐতিহ্যবাহী বিদ্যাপীঠ আধুনিক ও ডিজিটাল শিক্ষায় অগ্রণী ভূমিকা পালন করে আসছে।","chairmanMsgEn":"This historic institution under Chattogram City Corporation continues to pioneer modern digital education.","headNameBn":"অধ্যক্ষ প্রফেসর মো. শামসুল হক","headNameEn":"Principal Prof. Md. Shamsul Haque","headTitleBn":"প্রধান শিক্ষক / অধ্যক্ষ","headTitleEn":"Principal & Headmaster","headQualBn":"এম.এসসি (পদার্থবিজ্ঞান), বি.এড","headMsgBn":"আমাদের লক্ষ্য প্রতিটি শিক্ষার্থীকে একুশ শতকের বিজ্ঞানমনস্ক, দেশপ্রেমিক ও নৈতিকতাসম্পন্ন সুনাগরিক হিসেবে গড়ে তোলা।","headMsgEn":"Our mission is to nurture every student into a scientifically minded, patriotic, and ethical citizen."}',
+  '[{"nameBn":"আলহাজ্ব মো. রেজাউল করিম চৌধুরী","roleBn":"সভাপতি (চট্টগ্রাম সিটি কর্পোরেশন)","phone":"০১৭১১-০০০০০১"},{"nameBn":"অধ্যক্ষ প্রফেসর মো. শামসুল হক","roleBn":"সদস্য সচিব ও প্রধান শিক্ষক","phone":"০১৭৮৮-৩২৬৩৩৩"},{"nameBn":"জনাব মো. নুরুল আবছার","roleBn":"অভিভাবক প্রতিনিধি","phone":"০১৮১৯-০০০০০২"}]',
+  '[{"nameBn":"জনাব মো. কামরুল ইসলাম","designationBn":"সহকারী প্রধান শিক্ষক","subjectBn":"গণিত ও উচ্চতর গণিত","mpo":"MPO-10421"},{"nameBn":"মিসেস শামীমা আক্তার","designationBn":"সিনিয়র শিক্ষিকা","subjectBn":"বাংলা ও সাহিত্য","mpo":"MPO-10422"},{"nameBn":"জনাব তানভীর আহমেদ","designationBn":"প্রভাষক (আইসিটি)","subjectBn":"তথ্য ও যোগাযোগ প্রযুক্তি","mpo":"MPO-10423"}]',
+  '{"totalStudents":"২,৪৫০","boys":"১,৩২০","girls":"১,১৩০","teachers":"৬৮","classrooms":"৪২","passRate":"৯৯.৪%","gpa5Count":"২১৮"}',
+  '{"apaCharter":true,"emergencyBanner":true,"govtLinks":true,"zakatBox":false,"onlineAdmission":true,"resultLookup":true,"gallery":true}'
+),
+(
+  'tenant-madrasa-01',
+  '{"nameBn":"জামিয়া ইসলামিয়া দারুল উলূম মাদরাসা ও এতিমখানা","nameEn":"Jamia Islamia Darul Uloom Madrasa & Yateemkhana","sloganBn":"ইলমে ওহীর বিশুদ্ধ চর্চা ও আদর্শ মানুষ গড়ার কেন্দ্র","sloganEn":"Center for Authentic Islamic Scholarship & Character","established":"১৯৮৫ খ্রি.","upazilaDistrictBn":"হাটহাজারী রোড, মুরাদপুর, চট্টগ্রাম","upazilaDistrictEn":"Muradpur, Chattogram","eiin":"৪১২০৯০","instituteCode":"বেফাক কোড: ৪১২০","mpoCode":"কওমি / লিল্লাহ বোর্ডিং","hotline":"০১৭৮৮-৩২৬৩৩৩","email":"contact@darululoomctg.edu.bd"}',
+  '{"chairmanNameBn":"আলহাজ্ব মাওলানা মুফতি আবদুর রহমান","chairmanNameEn":"Maulana Mufti Abdur Rahman","chairmanTitleBn":"মুহতামিম ও শায়খুল হাদীস","chairmanTitleEn":"Muhtamim & Shaikhul Hadith","chairmanMsgBn":"দারসে নেযামী, হিফজুল কুরআন এবং এতিম ও লিল্লাহ বোর্ডিংয়ের শিক্ষার্থীদের সুন্নাহ মোতাবেক গড়ে তোলাই আমাদের ব্রত।","chairmanMsgEn":"Dedicated to Dars-e-Nizami, Hifzul Quran, and compassionate residential care for Yateem students.","headNameBn":"মাওলানা ক্বারী মাহমুদুল হাসান","headNameEn":"Maulana Qari Mahmudul Hasan","headTitleBn":"নাযিমে তা''লীমাত (শিক্ষা সচিব)","headTitleEn":"Nazim-e-Talimat","headQualBn":"দাওরায়ে হাদীস, তাখাসসুস ফিল ফিকহ","headMsgBn":"প্রতিদিন সবক, সবক পাড়া ও আম্মুখতা নিয়মিত তদারকির মাধ্যমে আন্তর্জাতিক মানের হাফেজ ও আলেম তৈরি করা হচ্ছে।","headMsgEn":"Daily Sabaq and Ammokhta supervision ensuring excellence in Hifz and Kitab studies."}',
+  '[{"nameBn":"আলহাজ্ব মাওলানা মুফতি আবদুর রহমান","roleBn":"মুহতামিম ও সভাপতি","phone":"০১৭৮৮-৩২৬৩৩৩"},{"nameBn":"আলহাজ্ব মো. আবদুল মালেক","roleBn":"প্রধান দাতা ও মোতওয়াল্লী","phone":"০১৮১১-০০০০০৫"}]',
+  '[{"nameBn":"মাওলানা মুফতি আবদুর রহমান","designationBn":"শায়খুল হাদীস","subjectBn":"সহীহ বুখারী ও তিরমিযী","mpo":"স্থায়ী"},{"nameBn":"মাওলানা ক্বারী মাহমুদুল হাসান","designationBn":"প্রধান ক্বারী ও হিফজ ওস্তাদ","subjectBn":"হিফজুল কুরআন ও তাজবীদ","mpo":"স্থায়ী"}]',
+  '{"totalStudents":"১,৪৫০","boys":"১,৪৫০","girls":"০","teachers":"৪৫","classrooms":"২৮","passRate":"১০০% (বেফাক)","gpa5Count":"৯২ মুমতাজ"}',
+  '{"apaCharter":true,"emergencyBanner":true,"govtLinks":true,"zakatBox":true,"onlineAdmission":true,"resultLookup":true,"gallery":true}'
+),
+(
+  'tenant-coaching-01',
+  '{"nameBn":"অ্যাপেক্স মেডিকেল ও ভার্সিটি ভর্তি কোচিং","nameEn":"Apex Medical & University Admission Coaching","sloganBn":"ডিএমসি, বুয়েট ও ঢাকা বিশ্ববিদ্যালয়ে ভর্তির বিশ্বস্ত সোপান","sloganEn":"Your Trusted Pathway to DMC, BUET & Dhaka University","established":"২০১৪ খ্রি.","upazilaDistrictBn":"চকবাজার ও জিইসি মোড়, চট্টগ্রাম","upazilaDistrictEn":"Chawkbazar & GEC, Chattogram","eiin":"COACH-১০৪","instituteCode":"সেন্টার কোড: ১০৪","mpoCode":"সেন্ট্রাল ওএমআর হাব","hotline":"০১৭৮৮-৩২৬৩৩৩","email":"admissions@apexcoaching.edu.bd"}',
+  '{"chairmanNameBn":"ডা. তানভীর আহমেদ","chairmanNameEn":"Dr. Tanvir Ahmed","chairmanTitleBn":"নির্বাহী পরিচালক","chairmanTitleEn":"Executive Director","chairmanMsgBn":"নিয়মিত ওএমআর নেগেটিভ মার্কিং পরীক্ষা এবং কেন্দ্রীয় মেধাতালিকার মাধ্যমে শিক্ষার্থীদের চূড়ান্ত ভর্তি প্রস্তুতি নিশ্চিত করা হয়।","chairmanMsgEn":"Ensuring top university admission success through weekly OMR negative marking tests and central merit ranking.","headNameBn":"ইঞ্জিনিয়ার নাফিসা চৌধুরী","headNameEn":"Engr. Nafisa Chowdhury","headTitleBn":"একাডেমিক কো-অর্ডিনেটর","headTitleEn":"Academic Coordinator","headQualBn":"বি.এসসি (বুয়েট সিএসই)","headMsgBn":"প্রতিটি লেকচারের সাথে এক্সক্লুসিভ প্রিন্টেড লেকচার শিট ও তাৎক্ষণিক ডাউট-সলভিং ডেস্ক রয়েছে।","headMsgEn":"Every lecture includes exclusive printed sheets and dedicated doubt-solving support."}',
+  '[{"nameBn":"ডা. তানভীর আহমেদ","roleBn":"নির্বাহী পরিচালক (ডিএমসি)","phone":"০১৭৮৮-৩২৬৩৩৩"}]',
+  '[{"nameBn":"ডা. ফারহান সাদিক","designationBn":"সিনিয়র বায়োলজি ফ্যাকাল্টি","subjectBn":"মেডিকেল বায়োলজি ও জিকে","mpo":"DMC-Batch"},{"nameBn":"ইঞ্জিনিয়ার রাফিউল করিম","designationBn":"পদার্থবিজ্ঞান ও গণিত ফ্যাকাল্টি","subjectBn":"বুয়েট ও ইঞ্জিনিয়ারিং","mpo":"BUET-Batch"}]',
+  '{"totalStudents":"৯৮০","boys":"৫২০","girls":"৪৬০","teachers":"৩২","classrooms":"১৮","passRate":"৪১২+ মেডিকেল","gpa5Count":"২৮০+ বুয়েট"}',
+  '{"apaCharter":false,"emergencyBanner":true,"govtLinks":true,"zakatBox":false,"onlineAdmission":true,"resultLookup":true,"gallery":true}'
+);

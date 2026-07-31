@@ -6,21 +6,38 @@ import {
   Globe,
   Rocket,
   CheckCircle2,
-  Eye,
-  SlidersHorizontal,
   ExternalLink,
   Megaphone,
   Plus,
+  Trash2,
   Loader2,
-  Save,
-  Palette,
+  Monitor,
+  Smartphone,
+  Building2,
+  Users,
+  BarChart3,
+  SlidersHorizontal,
 } from 'lucide-react';
 import { useEdition } from '@/context/EditionContext';
 import {
   WEBSITE_CATEGORIES,
-  WEBSITE_TEMPLATES,
+  getWebsiteTemplate,
   WebsiteCategory,
 } from '@/lib/website-templates';
+import {
+  DEFAULT_CATEGORY_PRESETS,
+  resolveWebsiteData,
+  WebsiteIdentity,
+  WebsiteMessages,
+  CommitteeMember,
+  TeacherProfile,
+  WebsiteStats,
+  VisibilityToggles,
+  GovtLinkItem,
+} from '@/components/websites/bd-standard/types';
+import { WebsiteNoticeItem } from '@/components/websites/WebsiteShared';
+
+type EditorTab = 'identity' | 'messages' | 'notices' | 'stats' | 'toggles';
 
 export default function WebsiteStudioPage() {
   const { edition, editionConfig } = useEdition();
@@ -29,63 +46,131 @@ export default function WebsiteStudioPage() {
   const [selectedCategory, setSelectedCategory] = useState<WebsiteCategory>(
     edition === 'madrasa' ? 'qawmi-madrasah' : edition === 'coaching' ? 'coaching' : 'high-school'
   );
-  const [activeCategory, setActiveCategory] = useState<WebsiteCategory>('high-school');
-  const [activeLayout, setActiveLayout] = useState<number>(1);
+  const [selectedLayout, setSelectedLayout] = useState<1 | 2 | 3>(1);
+  const [previewMode, setPreviewMode] = useState<'desktop' | 'mobile'>('desktop');
+  const [activeTab, setActiveTab] = useState<EditorTab>('identity');
   const [saving, setSaving] = useState(false);
   const [toast, setToast] = useState('');
-  const [showEditor, setShowEditor] = useState(false);
 
-  const [form, setForm] = useState({
-    institution_name: editionConfig.defaultInstitutionName,
-    institution_name_bn: editionConfig.defaultInstitutionNameBn,
-    eiin_code: '108421',
-    board_code: 'Dhaka Board (1204)',
-    head_name: 'Prof. Md. Shamsul Haque',
-    head_title: editionConfig.terminology.headOfInstitute,
-    head_message:
-      'Committed to academic excellence, moral discipline, and digital transparency for every learner.',
-    hotline: '+880 1788-326333',
-    email: 'info@eduangon.edu.bd',
-    address: 'House 12, Road 04, Dhanmondi, Dhaka-1205',
+  const [identity, setIdentity] = useState<WebsiteIdentity>({
+    nameBn: 'চট্টগ্রাম মিউনিসিপ্যাল মডেল স্কুল এন্ড কলেজ',
+    nameEn: 'Chattogram Municipal Model School & College',
+    sloganBn: 'শিক্ষা, শৃঙ্খলা ও নৈতিকতার আলোকবর্তিকা',
+    sloganEn: 'Beacon of Education, Discipline & Morality',
+    established: '১৮৮০ খ্রি.',
+    upazilaDistrictBn: 'চকবাজার, চট্টগ্রাম',
+    upazilaDistrictEn: 'Chawkbazar, Chattogram',
+    eiin: '১০৪২৮৫',
+    instituteCode: 'বোর্ড কোড: ৪২১৫',
+    mpoCode: 'এমপিও: ২৩০৪১২০',
+    hotline: '০৩১-২৮৬৩০৫৫ / ০১৭৮৮-৩২৬৩৩৩',
+    email: 'info@cmms.edu.bd',
+    logoUrl: '',
   });
 
+  const [messages, setMessages] = useState<WebsiteMessages>({
+    chairmanNameBn: 'আলহাজ্ব মো. রেজাউল করিম চৌধুরী',
+    chairmanNameEn: 'Alhaj Md. Rezaul Karim Chowdhury',
+    chairmanTitleBn: 'সভাপতি, পরিচালনা পর্ষদ',
+    chairmanTitleEn: 'Chairman, Governing Body',
+    chairmanMsgBn: 'আধুনিক ও ডিজিটাল শিক্ষায় অগ্রণী ভূমিকা পালন করাই আমাদের লক্ষ্য।',
+    chairmanMsgEn: 'Leading modern digital education is our core mission.',
+    headNameBn: 'অধ্যক্ষ প্রফেসর মো. শামসুল হক',
+    headNameEn: 'Principal Prof. Md. Shamsul Haque',
+    headTitleBn: 'প্রধান শিক্ষক / অধ্যক্ষ',
+    headTitleEn: 'Principal & Headmaster',
+    headQualBn: 'এম.এসসি (পদার্থবিজ্ঞান), বি.এড',
+    headMsgBn: 'নৈতিক ও বিজ্ঞানমনস্ক সুনাগরিক গড়ে তুলতে আমরা প্রতিশ্রুতিবদ্ধ।',
+    headMsgEn: 'Committed to nurturing ethical and scientifically minded citizens.',
+  });
+
+  const [committee, setCommittee] = useState<CommitteeMember[]>([
+    { nameBn: 'আলহাজ্ব মো. রেজাউল করিম চৌধুরী', roleBn: 'সভাপতি', phone: '০১৭১১-০০০০০১' },
+    { nameBn: 'অধ্যক্ষ প্রফেসর মো. শামসুল হক', roleBn: 'সদস্য সচিব', phone: '০১৭৮৮-৩২৬৩৩৩' },
+  ]);
+
+  const [teachers, setTeachers] = useState<TeacherProfile[]>([
+    { nameBn: 'জনাব মো. কামরুল ইসলাম', designationBn: 'সহকারী প্রধান শিক্ষক', subjectBn: 'গণিত', mpo: 'MPO-10421' },
+    { nameBn: 'মিসেস শামীমা আক্তার', designationBn: 'সিনিয়র শিক্ষিকা', subjectBn: 'বাংলা', mpo: 'MPO-10422' },
+  ]);
+
+  const [stats, setStats] = useState<WebsiteStats>({
+    totalStudents: '২,৪৫০',
+    boys: '১,৩২০',
+    girls: '১,১৩০',
+    teachers: '৬৮',
+    classrooms: '৪২',
+    passRate: '৯৯.৪%',
+    gpa5Count: '২১৮',
+  });
+
+  const [toggles, setToggles] = useState<VisibilityToggles>({
+    apaCharter: true,
+    emergencyBanner: true,
+    govtLinks: true,
+    zakatBox: false,
+    onlineAdmission: true,
+    resultLookup: true,
+    gallery: true,
+  });
+
+  const [customLinks, setCustomLinks] = useState<GovtLinkItem[]>([]);
+  const [notices, setNotices] = useState<WebsiteNoticeItem[]>([
+    {
+      id: 'n1',
+      title: 'বার্ষিক পরীক্ষার সময়সূচি ও প্রবেশপত্র সংগ্রহ ২০২৬',
+      title_bn: 'বার্ষিক পরীক্ষার সময়সূচি ও প্রবেশপত্র সংগ্রহ ২০২৬',
+      date: '৩০ নভেম্বর ২০২৬',
+      tag: 'পরীক্ষা',
+    },
+  ]);
+
+  // Quick Add States
   const [newNoticeTitle, setNewNoticeTitle] = useState('');
-  const [newNoticeBn, setNewNoticeBn] = useState('');
-  const [notices, setNotices] = useState<any[]>([]);
+  const [newNoticeTag, setNewNoticeTag] = useState('ভর্তি');
+  const [newCommName, setNewCommName] = useState('');
+  const [newCommRole, setNewCommRole] = useState('');
+  const [newTeacherName, setNewTeacherName] = useState('');
+  const [newTeacherDesig, setNewTeacherDesig] = useState('');
+  const [newLinkLabel, setNewLinkLabel] = useState('');
+  const [newLinkUrl, setNewLinkUrl] = useState('');
 
   useEffect(() => {
-    let mounted = true;
+    let active = true;
     fetch(`/api/website?tenantId=${encodeURIComponent(tenantId)}`)
       .then((r) => r.json())
-      .then((data: any) => {
-        if (!mounted || !data?.config) return;
-        const c = data.config;
-        setActiveCategory(c.website_category as WebsiteCategory);
-        setSelectedCategory(c.website_category as WebsiteCategory);
-        setActiveLayout(Number(c.active_layout || 1));
-        setForm({
-          institution_name: c.institution_name || editionConfig.defaultInstitutionName,
-          institution_name_bn: c.institution_name_bn || editionConfig.defaultInstitutionNameBn,
-          eiin_code: c.eiin_code || '108421',
-          board_code: c.board_code || '',
-          head_name: c.head_name || '',
-          head_title: c.head_title || editionConfig.terminology.headOfInstitute,
-          head_message: c.head_message || '',
-          hotline: c.hotline || '+880 1788-326333',
-          email: c.email || '',
-          address: c.address || '',
-        });
-        setNotices(data.notices || []);
+      .then((res: any) => {
+        if (!active || !res?.config) return;
+        const resolved = resolveWebsiteData(res.config, res.notices || [], res.sections);
+        setSelectedCategory((res.config.website_category as WebsiteCategory) || 'high-school');
+        setSelectedLayout((Number(res.config.active_layout || 1) as 1 | 2 | 3) || 1);
+        setIdentity(resolved.identity);
+        setMessages(resolved.messages);
+        setCommittee(resolved.committee);
+        setTeachers(resolved.teachers);
+        setStats(resolved.stats);
+        setToggles(resolved.toggles);
+        setNotices(resolved.notices);
+        setCustomLinks(resolved.customLinks);
       })
       .catch(() => {});
     return () => {
-      mounted = false;
+      active = false;
     };
-  }, [tenantId, editionConfig]);
+  }, [tenantId]);
 
-  const templatesForCategory = WEBSITE_TEMPLATES.filter((t) => t.category === selectedCategory);
+  const handleCategorySwitch = (cat: WebsiteCategory) => {
+    setSelectedCategory(cat);
+    const preset = DEFAULT_CATEGORY_PRESETS[cat];
+    if (preset) {
+      setIdentity((prev) => ({
+        ...prev,
+        ...preset,
+      }));
+    }
+  };
 
-  const handleActivateAndPublish = async (category: WebsiteCategory, layout: number) => {
+  const handleSaveAndPublish = async () => {
     setSaving(true);
     setToast('');
     try {
@@ -95,15 +180,30 @@ export default function WebsiteStudioPage() {
         body: JSON.stringify({
           action: 'save_config',
           tenantId,
-          website_category: category,
-          active_layout: layout,
-          ...form,
+          website_category: selectedCategory,
+          active_layout: selectedLayout,
+          institution_name: identity.nameEn,
+          institution_name_bn: identity.nameBn,
+          eiin_code: identity.eiin,
+          board_code: identity.instituteCode,
+          head_name: messages.headNameBn,
+          head_title: messages.headTitleBn,
+          head_message: messages.headMsgBn,
+          hotline: identity.hotline,
+          email: identity.email,
+          address: identity.upazilaDistrictEn,
+          address_bn: identity.upazilaDistrictBn,
+          identity_json: identity,
+          messages_json: messages,
+          committee_json: committee,
+          teachers_json: teachers,
+          stats_json: stats,
+          govt_links_json: customLinks,
+          visibility_toggles_json: toggles,
         }),
       });
       if (res.ok) {
-        setActiveCategory(category);
-        setActiveLayout(layout);
-        setToast(`Published ${category} (Layout 0${layout}) live to /site!`);
+        setToast('সফলভাবে সংরক্ষিত ও প্রকাশিত হয়েছে! (Saved & Published to Cloudflare D1)');
         setTimeout(() => setToast(''), 4000);
       }
     } finally {
@@ -114,305 +214,564 @@ export default function WebsiteStudioPage() {
   const handleAddNotice = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!newNoticeTitle.trim()) return;
-    setSaving(true);
-    try {
-      const res = await fetch('/api/website', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          action: 'add_notice',
-          tenantId,
-          title: newNoticeTitle.trim(),
-          title_bn: newNoticeBn.trim() || newNoticeTitle.trim(),
-          category: 'general',
-          is_pinned: true,
-        }),
-      });
-      if (res.ok) {
-        setNotices((prev) => [
-          { id: Date.now().toString(), title: newNoticeTitle.trim(), title_bn: newNoticeBn.trim(), date: '2026-07-31' },
-          ...prev,
-        ]);
-        setNewNoticeTitle('');
-        setNewNoticeBn('');
-        setToast('Notice published to live public website!');
-        setTimeout(() => setToast(''), 4000);
-      }
-    } finally {
-      setSaving(false);
-    }
+    const item: WebsiteNoticeItem = {
+      id: `n-${Date.now()}`,
+      title: newNoticeTitle.trim(),
+      title_bn: newNoticeTitle.trim(),
+      tag: newNoticeTag,
+      date: '৩০ নভেম্বর ২০২৬',
+    };
+    setNotices((prev) => [item, ...prev]);
+    setNewNoticeTitle('');
+    await fetch('/api/website', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        action: 'add_notice',
+        tenantId,
+        title: item.title,
+        title_bn: item.title_bn,
+        category: newNoticeTag,
+        is_pinned: true,
+      }),
+    }).catch(() => {});
+  };
+
+  const handleDeleteNotice = async (id: string) => {
+    setNotices((prev) => prev.filter((n) => n.id !== id));
+    await fetch('/api/website', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'delete_notice', tenantId, id }),
+    }).catch(() => {});
+  };
+
+  const activeTemplate = getWebsiteTemplate(selectedCategory, selectedLayout);
+  const PreviewComponent = activeTemplate.component;
+
+  const liveConfigObj = {
+    tenant_id: tenantId,
+    website_category: selectedCategory,
+    active_layout: selectedLayout,
+    institution_name: identity.nameEn,
+    institution_name_bn: identity.nameBn,
+    eiin_code: identity.eiin,
+    board_code: identity.instituteCode,
+    head_name: messages.headNameBn,
+    head_title: messages.headTitleBn,
+    head_message: messages.headMsgBn,
+    hotline: identity.hotline,
+    email: identity.email,
+    address: identity.upazilaDistrictEn,
+    address_bn: identity.upazilaDistrictBn,
+  };
+
+  const liveSectionsObj = {
+    identity_json: identity,
+    messages_json: messages,
+    committee_json: committee,
+    teachers_json: teachers,
+    stats_json: stats,
+    govt_links_json: customLinks,
+    visibility_toggles_json: toggles,
   };
 
   return (
-    <div className="space-y-8 p-6 lg:p-10 max-w-[1440px] mx-auto">
-      {/* Header */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+    <div className="space-y-6 p-4 lg:p-8 max-w-[1600px] mx-auto">
+      {/* Top Studio Header */}
+      <div className="bg-white rounded-2xl border border-purple-200 p-5 shadow-sm flex flex-col xl:flex-row xl:items-center justify-between gap-4">
         <div>
-          <div className="flex flex-wrap items-center gap-2 mb-1">
-            <h1 className="text-headline-lg font-display text-[#150A29]">
-              Institution Public Website &amp; Theme Studio
+          <div className="flex flex-wrap items-center gap-2">
+            <h1 className="font-bn font-bold text-xl sm:text-2xl text-[#150A29]">
+              পাবলিক ওয়েবসাইট ভিজ্যুয়াল এডিটর ও থিম স্টুডিও
             </h1>
-            <span className="badge-primary">21 Live Templates</span>
+            <span className="badge-primary">BD Govt / CCC Standard</span>
           </div>
-          <div className="flex flex-wrap items-center gap-2 text-sm text-slate-600">
+          <p className="text-xs text-slate-600 mt-1 flex items-center gap-2">
             <Globe className="w-4 h-4 text-[#6D28D9]" />
-            <span>Active Public Portal:</span>
+            <span>Live Public URL:</span>
             <Link href="/site" target="_blank" className="text-[#6D28D9] font-semibold hover:underline inline-flex items-center gap-1">
-              /site ({activeCategory} • Layout 0{activeLayout}) <ExternalLink className="w-3.5 h-3.5" />
+              /site <ExternalLink className="w-3.5 h-3.5" />
             </Link>
-            <span className="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-          </div>
+          </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <button
-            type="button"
-            onClick={() => setShowEditor(!showEditor)}
-            className="btn-secondary"
+          {/* Category Selector */}
+          <select
+            value={selectedCategory}
+            onChange={(e) => handleCategorySwitch(e.target.value as WebsiteCategory)}
+            className="px-3 py-2 rounded-xl border border-purple-200 text-xs font-semibold bg-[#F8F7FC] text-[#150A29]"
           >
-            <SlidersHorizontal className="w-4 h-4" />
-            {showEditor ? 'Hide Content Editor' : 'Customize Content & Notices'}
-          </button>
+            {WEBSITE_CATEGORIES.map((c) => (
+              <option key={c.id} value={c.id}>
+                {c.label}
+              </option>
+            ))}
+          </select>
+
+          {/* Layout 1/2/3 Selector */}
+          <div className="inline-flex rounded-xl border border-purple-200 p-1 bg-[#F8F7FC]">
+            {([1, 2, 3] as const).map((num) => (
+              <button
+                key={num}
+                type="button"
+                onClick={() => setSelectedLayout(num)}
+                className={`px-3 py-1 rounded-lg text-xs font-bold transition-colors ${
+                  selectedLayout === num ? 'bg-[#6D28D9] text-white' : 'text-slate-600 hover:text-[#6D28D9]'
+                }`}
+              >
+                Layout {num}
+              </button>
+            ))}
+          </div>
+
+          {/* Desktop / Mobile Preview Switcher */}
+          <div className="inline-flex rounded-xl border border-purple-200 p-1 bg-[#F8F7FC]">
+            <button
+              type="button"
+              onClick={() => setPreviewMode('desktop')}
+              className={`p-1.5 rounded-lg ${previewMode === 'desktop' ? 'bg-[#6D28D9] text-white' : 'text-slate-600'}`}
+              title="Desktop 1440px"
+            >
+              <Monitor className="w-4 h-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => setPreviewMode('mobile')}
+              className={`p-1.5 rounded-lg ${previewMode === 'mobile' ? 'bg-[#6D28D9] text-white' : 'text-slate-600'}`}
+              title="Mobile 390px"
+            >
+              <Smartphone className="w-4 h-4" />
+            </button>
+          </div>
+
           <button
             type="button"
             disabled={saving}
-            onClick={() => handleActivateAndPublish(selectedCategory, activeLayout)}
-            className="btn-primary"
+            onClick={handleSaveAndPublish}
+            className="btn-primary font-bn text-xs sm:text-sm"
           >
             {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Rocket className="w-4 h-4" />}
-            Publish Live Website
+            Save &amp; Publish Live Website
           </button>
         </div>
       </div>
 
       {toast && (
-        <div className="p-4 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-xl flex items-center gap-2.5 text-sm font-medium">
+        <div className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 font-bn text-sm flex items-center gap-2">
           <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
           <span>{toast}</span>
         </div>
       )}
 
-      {/* Institution Category Filter Pills */}
-      <div className="flex items-center gap-2.5 overflow-x-auto pb-2">
-        {WEBSITE_CATEGORIES.map((cat) => {
-          const isSelected = selectedCategory === cat.id;
-          return (
-            <button
-              key={cat.id}
-              type="button"
-              onClick={() => setSelectedCategory(cat.id)}
-              className={`px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition-all ${
-                isSelected
-                  ? 'bg-[#6D28D9] text-white shadow-sm'
-                  : 'bg-white border border-purple-100 text-slate-600 hover:bg-[#F3E8FF] hover:text-[#6D28D9]'
-              }`}
-            >
-              {cat.label}
-            </button>
-          );
-        })}
-      </div>
-
-      {/* 3 Layout Preview Cards */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        {templatesForCategory.map((tpl) => {
-          const isActive = activeCategory === tpl.category && activeLayout === tpl.layoutNumber;
-          return (
-            <div
-              key={tpl.id}
-              className={`bg-white rounded-2xl p-6 shadow-sm relative flex flex-col justify-between transition-all ${
-                isActive ? 'ring-2 ring-[#6D28D9] shadow-md' : 'border border-purple-100 hover:shadow-md'
-              }`}
-            >
-              <div className="flex items-center justify-between mb-4">
-                <span className="text-xs uppercase font-mono text-[#6D28D9] font-bold tracking-wider">
-                  Layout 0{tpl.layoutNumber}
-                </span>
-                {isActive ? (
-                  <span className="bg-[#6D28D9] text-white px-3 py-1 rounded-full text-xs font-semibold flex items-center gap-1">
-                    <CheckCircle2 className="w-3.5 h-3.5" /> Active Theme
-                  </span>
-                ) : (
-                  <span className="bg-[#F3E8FF] text-[#6D28D9] px-3 py-1 rounded-full text-xs font-semibold">
-                    Available
-                  </span>
-                )}
-              </div>
-
-              <div>
-                <h3 className="text-lg font-bold text-[#150A29]">{tpl.title}</h3>
-                <p className="font-bn text-xs text-[#6D28D9] font-medium mt-0.5">{tpl.banglaTitle}</p>
-                <p className="text-sm text-slate-600 mt-2 mb-5">{tpl.description}</p>
-
-                {/* Wireframe Thumbnail */}
-                <div className="w-full h-40 rounded-xl bg-[#F8F7FC] border border-purple-100 p-3 flex flex-col gap-2 mb-6">
-                  <div className="h-6 w-full bg-[#6D28D9]/15 rounded flex items-center justify-between px-2">
-                    <div className="w-16 h-2 bg-[#6D28D9]/50 rounded" />
-                    <div className="flex gap-1">
-                      <div className="w-2.5 h-2.5 bg-[#6D28D9]/40 rounded-full" />
-                      <div className="w-2.5 h-2.5 bg-[#FF8C4B] rounded-full" />
-                    </div>
-                  </div>
-                  <div className="grid grid-cols-3 gap-2 flex-1">
-                    <div className="col-span-2 bg-white border border-purple-100 rounded p-2 flex flex-col justify-between">
-                      <div className="w-20 h-2.5 bg-[#6D28D9]/30 rounded" />
-                      <div className="w-full h-12 bg-[#F3E8FF] rounded" />
-                    </div>
-                    <div className="bg-white border border-purple-100 rounded p-2 flex flex-col gap-1.5">
-                      <div className="w-10 h-2 bg-[#FF8C4B]/60 rounded" />
-                      <div className="w-full h-2 bg-slate-200 rounded" />
-                      <div className="w-full h-2 bg-slate-200 rounded" />
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
-                <Link
-                  href={`/site/${tpl.category}/${tpl.layoutNumber}`}
-                  target="_blank"
-                  className="py-2.5 px-3 rounded-xl border border-purple-200 text-[#6D28D9] hover:bg-[#F3E8FF] text-xs font-semibold flex items-center justify-center gap-1.5"
-                >
-                  <Eye className="w-4 h-4" /> Live Preview
-                </Link>
+      {/* Split-Screen Editor (Left 5 cols) + Live Interactive Preview (Right 7 cols) */}
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+        {/* Left Editor Panel */}
+        <div className="xl:col-span-5 bg-white rounded-2xl border border-purple-200 shadow-sm overflow-hidden">
+          {/* Tabs */}
+          <div className="flex overflow-x-auto border-b border-purple-100 bg-[#F8F7FC] p-2 gap-1">
+            {[
+              { id: 'identity', icon: Building2, label: 'পরিচিতি' },
+              { id: 'messages', icon: Users, label: 'বাণী ও পর্ষদ' },
+              { id: 'notices', icon: Megaphone, label: 'নোটিশ' },
+              { id: 'stats', icon: BarChart3, label: 'পরিসংখ্যান' },
+              { id: 'toggles', icon: SlidersHorizontal, label: 'সেকশন ও লিংক' },
+            ].map((tab) => {
+              const IconComp = tab.icon;
+              return (
                 <button
+                  key={tab.id}
                   type="button"
-                  disabled={saving}
-                  onClick={() => handleActivateAndPublish(tpl.category, tpl.layoutNumber)}
-                  className={`py-2.5 px-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors ${
-                    isActive
-                      ? 'bg-emerald-600 text-white'
-                      : 'bg-[#6D28D9] hover:bg-[#7C3AED] text-white'
+                  onClick={() => setActiveTab(tab.id as EditorTab)}
+                  className={`px-3 py-2 rounded-xl text-xs font-bn font-bold inline-flex items-center gap-1.5 whitespace-nowrap transition-colors ${
+                    activeTab === tab.id ? 'bg-[#6D28D9] text-white' : 'text-slate-600 hover:bg-purple-100'
                   }`}
                 >
-                  <Palette className="w-4 h-4" />
-                  {isActive ? 'Published' : 'Activate'}
+                  <IconComp className="w-3.5 h-3.5" />
+                  {tab.label}
                 </button>
-              </div>
-            </div>
-          );
-        })}
-      </div>
-
-      {/* Content & Notice Editor */}
-      {showEditor && (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-2">
-          <div className="lg:col-span-7 bg-white rounded-2xl border border-purple-100 p-6 shadow-sm space-y-4">
-            <h2 className="text-lg font-bold text-[#150A29]">Institution Branding &amp; Contact</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label className="block text-xs font-semibold text-slate-600 mb-1">Institution Name (EN)</label>
-                <input
-                  type="text"
-                  value={form.institution_name}
-                  onChange={(e) => setForm({ ...form, institution_name: e.target.value })}
-                  className="input-field"
-                />
-              </div>
-              <div>
-                <label className="block text-xs font-semibold text-slate-600 mb-1">প্রতিষ্ঠানের নাম (বাংলা)</label>
-                <input
-                  type="text"
-                  value={form.institution_name_bn}
-                  onChange={(e) => setForm({ ...form, institution_name_bn: e.target.value })}
-                  className="input-field font-bn"
-                />
-              </div>
-              <div>
-                <label className="block text-xs font-semibold text-slate-600 mb-1">EIIN / Center Code</label>
-                <input
-                  type="text"
-                  value={form.eiin_code}
-                  onChange={(e) => setForm({ ...form, eiin_code: e.target.value })}
-                  className="input-field"
-                />
-              </div>
-              <div>
-                <label className="block text-xs font-semibold text-slate-600 mb-1">Board / Befaq Code</label>
-                <input
-                  type="text"
-                  value={form.board_code}
-                  onChange={(e) => setForm({ ...form, board_code: e.target.value })}
-                  className="input-field"
-                />
-              </div>
-              <div>
-                <label className="block text-xs font-semibold text-slate-600 mb-1">Head Name (Principal / Muhtamim)</label>
-                <input
-                  type="text"
-                  value={form.head_name}
-                  onChange={(e) => setForm({ ...form, head_name: e.target.value })}
-                  className="input-field"
-                />
-              </div>
-              <div>
-                <label className="block text-xs font-semibold text-slate-600 mb-1">Hotline Phone</label>
-                <input
-                  type="text"
-                  value={form.hotline}
-                  onChange={(e) => setForm({ ...form, hotline: e.target.value })}
-                  className="input-field"
-                />
-              </div>
-            </div>
-            <div>
-              <label className="block text-xs font-semibold text-slate-600 mb-1">Head Message</label>
-              <textarea
-                rows={3}
-                value={form.head_message}
-                onChange={(e) => setForm({ ...form, head_message: e.target.value })}
-                className="input-field"
-              />
-            </div>
-            <button
-              type="button"
-              disabled={saving}
-              onClick={() => handleActivateAndPublish(activeCategory, activeLayout)}
-              className="btn-primary"
-            >
-              <Save className="w-4 h-4" /> Save &amp; Sync to Cloudflare D1
-            </button>
+              );
+            })}
           </div>
 
-          <div className="lg:col-span-5 bg-white rounded-2xl border border-purple-100 p-6 shadow-sm space-y-4">
-            <h2 className="text-lg font-bold text-[#150A29] flex items-center gap-2">
-              <Megaphone className="w-5 h-5 text-[#6D28D9]" /> Publish Website Notice
-            </h2>
-            <form onSubmit={handleAddNotice} className="space-y-3">
-              <input
-                type="text"
-                required
-                value={newNoticeTitle}
-                onChange={(e) => setNewNoticeTitle(e.target.value)}
-                placeholder="Notice Title (English)"
-                className="input-field"
-              />
-              <input
-                type="text"
-                value={newNoticeBn}
-                onChange={(e) => setNewNoticeBn(e.target.value)}
-                placeholder="নোটিশ শিরোনাম (বাংলা)"
-                className="input-field font-bn"
-              />
-              <button type="submit" disabled={saving} className="btn-primary w-full">
-                <Plus className="w-4 h-4" /> Add Notice to Live Portal
-              </button>
-            </form>
-            <div className="space-y-2 pt-2 max-h-48 overflow-y-auto">
-              {notices.map((n) => (
-                <div key={n.id} className="p-3 rounded-xl bg-[#F8F7FC] border border-purple-100 text-xs">
-                  <p className="font-semibold text-[#150A29]">{n.title}</p>
-                  <p className="text-slate-500 mt-0.5">{n.date || n.published_date || '2026-07-31'}</p>
+          <div className="p-5 space-y-4 max-h-[760px] overflow-y-auto">
+            {activeTab === 'identity' && (
+              <div className="space-y-3 font-bn">
+                <div>
+                  <label className="block text-xs font-bold text-slate-600 mb-1">প্রতিষ্ঠানের নাম (বাংলা)</label>
+                  <input
+                    type="text"
+                    value={identity.nameBn}
+                    onChange={(e) => setIdentity({ ...identity, nameBn: e.target.value })}
+                    className="input-field text-sm"
+                  />
                 </div>
-              ))}
-            </div>
+                <div>
+                  <label className="block text-xs font-bold text-slate-600 mb-1">Institution Name (English)</label>
+                  <input
+                    type="text"
+                    value={identity.nameEn}
+                    onChange={(e) => setIdentity({ ...identity, nameEn: e.target.value })}
+                    className="input-field text-sm"
+                  />
+                </div>
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-xs font-bold text-slate-600 mb-1">EIIN নম্বর</label>
+                    <input
+                      type="text"
+                      value={identity.eiin}
+                      onChange={(e) => setIdentity({ ...identity, eiin: e.target.value })}
+                      className="input-field text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-600 mb-1">স্থাপিত (Est.)</label>
+                    <input
+                      type="text"
+                      value={identity.established}
+                      onChange={(e) => setIdentity({ ...identity, established: e.target.value })}
+                      className="input-field text-sm"
+                    />
+                  </div>
+                </div>
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-xs font-bold text-slate-600 mb-1">বোর্ড / বেফাক কোড</label>
+                    <input
+                      type="text"
+                      value={identity.instituteCode}
+                      onChange={(e) => setIdentity({ ...identity, instituteCode: e.target.value })}
+                      className="input-field text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-600 mb-1">এমপিও কোড</label>
+                    <input
+                      type="text"
+                      value={identity.mpoCode}
+                      onChange={(e) => setIdentity({ ...identity, mpoCode: e.target.value })}
+                      className="input-field text-sm"
+                    />
+                  </div>
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-slate-600 mb-1">ঠিকানা (বাংলা)</label>
+                  <input
+                    type="text"
+                    value={identity.upazilaDistrictBn}
+                    onChange={(e) => setIdentity({ ...identity, upazilaDistrictBn: e.target.value })}
+                    className="input-field text-sm"
+                  />
+                </div>
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-xs font-bold text-slate-600 mb-1">হটলাইন</label>
+                    <input
+                      type="text"
+                      value={identity.hotline}
+                      onChange={(e) => setIdentity({ ...identity, hotline: e.target.value })}
+                      className="input-field text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-600 mb-1">ইমেইল</label>
+                    <input
+                      type="text"
+                      value={identity.email}
+                      onChange={(e) => setIdentity({ ...identity, email: e.target.value })}
+                      className="input-field text-sm"
+                    />
+                  </div>
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-slate-600 mb-1">লোগো / ক্রেস্ট URL (Optional)</label>
+                  <input
+                    type="text"
+                    value={identity.logoUrl || ''}
+                    onChange={(e) => setIdentity({ ...identity, logoUrl: e.target.value })}
+                    placeholder="https://..."
+                    className="input-field text-sm"
+                  />
+                </div>
+              </div>
+            )}
+
+            {activeTab === 'messages' && (
+              <div className="space-y-4 font-bn">
+                <div className="p-3.5 rounded-xl bg-[#F8F7FC] border border-purple-100 space-y-2.5">
+                  <p className="text-xs font-bold text-[#6D28D9]">সভাপতির বাণী (Chairman)</p>
+                  <input
+                    type="text"
+                    value={messages.chairmanNameBn}
+                    onChange={(e) => setMessages({ ...messages, chairmanNameBn: e.target.value })}
+                    placeholder="সভাপতির নাম"
+                    className="input-field text-sm"
+                  />
+                  <textarea
+                    rows={2}
+                    value={messages.chairmanMsgBn}
+                    onChange={(e) => setMessages({ ...messages, chairmanMsgBn: e.target.value })}
+                    className="input-field text-sm"
+                  />
+                </div>
+
+                <div className="p-3.5 rounded-xl bg-[#F8F7FC] border border-purple-100 space-y-2.5">
+                  <p className="text-xs font-bold text-[#6D28D9]">প্রধান শিক্ষক / অধ্যক্ষ / মুহতামিমের বাণী</p>
+                  <input
+                    type="text"
+                    value={messages.headNameBn}
+                    onChange={(e) => setMessages({ ...messages, headNameBn: e.target.value })}
+                    placeholder="প্রতিষ্ঠান প্রধানের নাম"
+                    className="input-field text-sm"
+                  />
+                  <textarea
+                    rows={2}
+                    value={messages.headMsgBn}
+                    onChange={(e) => setMessages({ ...messages, headMsgBn: e.target.value })}
+                    className="input-field text-sm"
+                  />
+                </div>
+
+                {/* Governing Body CRUD */}
+                <div className="space-y-2">
+                  <p className="text-xs font-bold text-[#150A29]">পরিচালনা পর্ষদ সদস্য যোগ করুন</p>
+                  <div className="flex gap-2">
+                    <input
+                      type="text"
+                      value={newCommName}
+                      onChange={(e) => setNewCommName(e.target.value)}
+                      placeholder="নাম"
+                      className="input-field text-xs flex-1"
+                    />
+                    <input
+                      type="text"
+                      value={newCommRole}
+                      onChange={(e) => setNewCommRole(e.target.value)}
+                      placeholder="পদবী"
+                      className="input-field text-xs w-28"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (!newCommName.trim()) return;
+                        setCommittee([...committee, { nameBn: newCommName.trim(), roleBn: newCommRole.trim() || 'সদস্য', phone: '০১৭০০-০০০০০০' }]);
+                        setNewCommName('');
+                        setNewCommRole('');
+                      }}
+                      className="px-3 py-2 rounded-xl bg-[#6D28D9] text-white text-xs"
+                    >
+                      <Plus className="w-4 h-4" />
+                    </button>
+                  </div>
+                  {committee.map((c, idx) => (
+                    <div key={idx} className="flex items-center justify-between text-xs p-2 rounded-lg bg-slate-50">
+                      <span>{c.nameBn} ({c.roleBn})</span>
+                      <button type="button" onClick={() => setCommittee(committee.filter((_, i) => i !== idx))} className="text-red-500">
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Teachers CRUD */}
+                <div className="space-y-2">
+                  <p className="text-xs font-bold text-[#150A29]">শিক্ষক / ওস্তাদ যোগ করুন</p>
+                  <div className="flex gap-2">
+                    <input
+                      type="text"
+                      value={newTeacherName}
+                      onChange={(e) => setNewTeacherName(e.target.value)}
+                      placeholder="শিক্ষকের নাম"
+                      className="input-field text-xs flex-1"
+                    />
+                    <input
+                      type="text"
+                      value={newTeacherDesig}
+                      onChange={(e) => setNewTeacherDesig(e.target.value)}
+                      placeholder="পদবী/বিষয়"
+                      className="input-field text-xs w-28"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (!newTeacherName.trim()) return;
+                        setTeachers([...teachers, { nameBn: newTeacherName.trim(), designationBn: newTeacherDesig.trim() || 'শিক্ষক', subjectBn: 'সাধারণ', mpo: 'MPO' }]);
+                        setNewTeacherName('');
+                        setNewTeacherDesig('');
+                      }}
+                      className="px-3 py-2 rounded-xl bg-[#6D28D9] text-white text-xs"
+                    >
+                      <Plus className="w-4 h-4" />
+                    </button>
+                  </div>
+                  {teachers.map((t, idx) => (
+                    <div key={idx} className="flex items-center justify-between text-xs p-2 rounded-lg bg-slate-50">
+                      <span>{t.nameBn} — {t.designationBn}</span>
+                      <button type="button" onClick={() => setTeachers(teachers.filter((_, i) => i !== idx))} className="text-red-500">
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {activeTab === 'notices' && (
+              <div className="space-y-4 font-bn">
+                <form onSubmit={handleAddNotice} className="space-y-2.5">
+                  <label className="block text-xs font-bold text-slate-600">নতুন নোটিশ প্রকাশ করুন</label>
+                  <input
+                    type="text"
+                    required
+                    value={newNoticeTitle}
+                    onChange={(e) => setNewNoticeTitle(e.target.value)}
+                    placeholder="নোটিশের শিরোনাম লিখুন..."
+                    className="input-field text-sm"
+                  />
+                  <div className="flex gap-2">
+                    <select
+                      value={newNoticeTag}
+                      onChange={(e) => setNewNoticeTag(e.target.value)}
+                      className="input-field text-xs flex-1"
+                    >
+                      <option value="ভর্তি">ভর্তি বিজ্ঞপ্তি</option>
+                      <option value="পরীক্ষা">পরীক্ষা</option>
+                      <option value="বোর্ড বিজ্ঞপ্তি">বোর্ড বিজ্ঞপ্তি</option>
+                      <option value="উপবৃত্তি">উপবৃত্তি</option>
+                      <option value="ছুটি">ছুটি</option>
+                    </select>
+                    <button type="submit" className="btn-primary text-xs px-4">
+                      <Plus className="w-4 h-4" /> যোগ করুন
+                    </button>
+                  </div>
+                </form>
+                <div className="space-y-2">
+                  {notices.map((n) => (
+                    <div key={n.id} className="p-3 rounded-xl bg-[#F8F7FC] border border-purple-100 flex items-center justify-between gap-2 text-xs">
+                      <div>
+                        <span className="font-bold text-[#6D28D9]">[{n.tag || 'বিজ্ঞপ্তি'}] </span>
+                        <span className="font-semibold text-[#150A29]">{n.title_bn || n.title}</span>
+                      </div>
+                      <button type="button" onClick={() => handleDeleteNotice(n.id)} className="text-red-500 shrink-0">
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {activeTab === 'stats' && (
+              <div className="grid grid-cols-2 gap-3 font-bn">
+                {[
+                  { key: 'totalStudents', label: 'মোট শিক্ষার্থী' },
+                  { key: 'teachers', label: 'মোট শিক্ষক' },
+                  { key: 'classrooms', label: 'শ্রেণিকক্ষ ও ল্যাব' },
+                  { key: 'passRate', label: '২০২৬ পাসের হার' },
+                  { key: 'gpa5Count', label: 'জিপিএ ৫.০০ / মুমতাজ' },
+                ].map((f) => (
+                  <div key={f.key}>
+                    <label className="block text-xs font-bold text-slate-600 mb-1">{f.label}</label>
+                    <input
+                      type="text"
+                      value={(stats as any)[f.key]}
+                      onChange={(e) => setStats({ ...stats, [f.key]: e.target.value })}
+                      className="input-field text-sm"
+                    />
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {activeTab === 'toggles' && (
+              <div className="space-y-4 font-bn">
+                <div className="space-y-2">
+                  {[
+                    { key: 'apaCharter', label: 'এপিএ (APA) ও সিটিজেন চার্টার' },
+                    { key: 'emergencyBanner', label: 'জরুরি হটলাইন (৯৯৯ / ৩৩৩ / ১০৯)' },
+                    { key: 'govtLinks', label: 'সরকারি ও শিক্ষা বোর্ড লিংকসমূহ' },
+                    { key: 'zakatBox', label: 'লিল্লাহ ও যাকাত বিকাশ অনুদান বক্স' },
+                    { key: 'onlineAdmission', label: 'অনলাইন ভর্তি আবেদন ফরম' },
+                    { key: 'resultLookup', label: 'পরীক্ষা ও ওএমআর ফলাফল অনুসন্ধান' },
+                    { key: 'gallery', label: 'ফটো ও ক্যাম্পাস গ্যালারি' },
+                  ].map((item) => (
+                    <label key={item.key} className="flex items-center justify-between p-3 rounded-xl bg-[#F8F7FC] border border-purple-100 text-xs font-semibold cursor-pointer">
+                      <span>{item.label}</span>
+                      <input
+                        type="checkbox"
+                        checked={(toggles as any)[item.key]}
+                        onChange={(e) => setToggles({ ...toggles, [item.key]: e.target.checked })}
+                        className="w-4 h-4 accent-[#6D28D9]"
+                      />
+                    </label>
+                  ))}
+                </div>
+
+                <div className="pt-2 border-t border-purple-100 space-y-2">
+                  <p className="text-xs font-bold text-[#150A29]">কাস্টম সরকারি/বোর্ড লিংক যোগ করুন</p>
+                  <div className="flex gap-2">
+                    <input
+                      type="text"
+                      value={newLinkLabel}
+                      onChange={(e) => setNewLinkLabel(e.target.value)}
+                      placeholder="লিংকের নাম"
+                      className="input-field text-xs flex-1"
+                    />
+                    <input
+                      type="url"
+                      value={newLinkUrl}
+                      onChange={(e) => setNewLinkUrl(e.target.value)}
+                      placeholder="https://..."
+                      className="input-field text-xs flex-1"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (!newLinkLabel.trim() || !newLinkUrl.trim()) return;
+                        setCustomLinks([...customLinks, { labelBn: newLinkLabel.trim(), labelEn: newLinkLabel.trim(), url: newLinkUrl.trim(), group: 'board' }]);
+                        setNewLinkLabel('');
+                        setNewLinkUrl('');
+                      }}
+                      className="px-3 py-2 rounded-xl bg-[#6D28D9] text-white text-xs"
+                    >
+                      <Plus className="w-4 h-4" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
         </div>
-      )}
 
-      {/* Mandatory Technical Partner Bar */}
-      <div className="pt-4 border-t border-purple-100 text-center text-xs text-slate-500 font-bn">
-        Powered by EduAngon (এডুঅঙ্গন) | Technical Partner: Mehedi IT Solution (mehediit.com) | WhatsApp Support: 01788326333
+        {/* Right Live Interactive Preview */}
+        <div className="xl:col-span-7 bg-slate-200/70 rounded-2xl p-3 sm:p-4 border border-purple-200">
+          <div className="mb-2 flex items-center justify-between text-xs text-slate-600 px-1">
+            <span className="font-semibold">
+              Live Interactive Preview ({previewMode === 'desktop' ? 'Desktop 1440px' : 'Mobile 390px'})
+            </span>
+            <Link
+              href={`/site/${selectedCategory}/${selectedLayout}`}
+              target="_blank"
+              className="text-[#6D28D9] font-semibold hover:underline inline-flex items-center gap-1"
+            >
+              Open Fullscreen <ExternalLink className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+          <div
+            className={`bg-white rounded-xl overflow-hidden shadow-lg border border-purple-200 max-h-[760px] overflow-y-auto transition-all ${
+              previewMode === 'mobile' ? 'max-w-[390px] mx-auto ring-4 ring-slate-800' : 'w-full'
+            }`}
+          >
+            <PreviewComponent config={liveConfigObj} notices={notices} sections={liveSectionsObj} />
+          </div>
+        </div>
+      </div>
+
+      {/* Mandatory Footer */}
+      <div className="pt-4 border-t border-purple-100 text-center text-xs text-slate-600 font-bn">
+        কারিগরি সহায়তায়: এডুঅঙ্গন (EduAngon) | Technical Partner: Mehedi IT Solution (mehediit.com) | WhatsApp Support: 01788326333
       </div>
     </div>
   );

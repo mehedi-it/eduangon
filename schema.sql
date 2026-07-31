@@ -693,6 +693,20 @@ CREATE TABLE IF NOT EXISTS website_notices (
   created_at TEXT DEFAULT (datetime('now'))
 );
 
+CREATE TABLE IF NOT EXISTS website_sections (
+  tenant_id TEXT PRIMARY KEY REFERENCES tenants(id),
+  identity_json TEXT DEFAULT '{}',
+  messages_json TEXT DEFAULT '{}',
+  committee_json TEXT DEFAULT '[]',
+  teachers_json TEXT DEFAULT '[]',
+  notices_json TEXT DEFAULT '[]',
+  stats_json TEXT DEFAULT '{}',
+  gallery_json TEXT DEFAULT '[]',
+  govt_links_json TEXT DEFAULT '[]',
+  visibility_toggles_json TEXT DEFAULT '{}',
+  updated_at TEXT DEFAULT (datetime('now'))
+);
+
 -- ===================== INDEXES =============================
 CREATE INDEX IF NOT EXISTS idx_users_tenant ON users(tenant_id);
 CREATE INDEX IF NOT EXISTS idx_students_tenant ON students(tenant_id);

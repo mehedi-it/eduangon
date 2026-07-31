@@ -35,9 +35,10 @@ export default function PublicSitePage() {
     address_bn: 'বাড়ি ১২, রোড ০৪, ধানমন্ডি, ঢাকা-১২০৫',
   });
   const [notices, setNotices] = useState<WebsiteNoticeItem[]>([
-    { id: '1', title: 'Online Admission 2026 Open Now', date: '2026-07-30', tag: 'Admission' },
-    { id: '2', title: 'Term Exam Routine & Admit Card Published', date: '2026-07-28', tag: 'Exam' },
+    { id: '1', title: '২০২৬-২০২৭ শিক্ষাবর্ষে অনলাইন ভর্তি আবেদন চলছে', title_bn: '২০২৬-২০২৭ শিক্ষাবর্ষে অনলাইন ভর্তি আবেদন চলছে', date: '৩০ নভেম্বর ২০২৬', tag: 'ভর্তি' },
+    { id: '2', title: 'বার্ষিক পরীক্ষার সময়সূচি ও প্রবেশপত্র সংগ্রহ বিজ্ঞপ্তি', title_bn: 'বার্ষিক পরীক্ষার সময়সূচি ও প্রবেশপত্র সংগ্রহ বিজ্ঞপ্তি', date: '২৮ নভেম্বর ২০২৬', tag: 'পরীক্ষা' },
   ]);
+  const [sections, setSections] = useState<any>(null);
 
   useEffect(() => {
     let active = true;
@@ -46,6 +47,7 @@ export default function PublicSitePage() {
       .then((data: any) => {
         if (!active || !data?.config) return;
         setConfig(data.config);
+        if (data.sections) setSections(data.sections);
         setCategory(data.config.website_category as WebsiteCategory);
         setLayoutNum(Number(data.config.active_layout || 1));
         if (Array.isArray(data.notices) && data.notices.length > 0) {
@@ -113,7 +115,7 @@ export default function PublicSitePage() {
         </div>
       </div>
 
-      <TemplateComponent config={config} notices={notices} />
+      <TemplateComponent config={config} notices={notices} sections={sections} />
     </div>
   );
 }

@@ -48,6 +48,7 @@ export interface WebsiteConfigData {
 export interface WebsiteTemplateProps {
   config: WebsiteConfigData;
   notices: WebsiteNoticeItem[];
+  sections?: any;
 }
 
 export function EduAngonFooter({

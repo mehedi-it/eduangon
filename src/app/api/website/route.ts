@@ -188,8 +188,9 @@ export async function GET(req: Request) {
       });
     }
 
-    // Default: config + notices + courses
+    // Default: config + sections + notices + courses
     let config: any = null;
+    let sections: any = null;
     let notices: any[] = [];
     let classes: any[] = [];
 
@@ -198,8 +199,12 @@ export async function GET(req: Request) {
         `SELECT * FROM website_configs WHERE tenant_id = ? LIMIT 1;`,
         [tenantId]
       );
+      sections = await queryFirst<any>(
+        `SELECT * FROM website_sections WHERE tenant_id = ? LIMIT 1;`,
+        [tenantId]
+      );
       notices = await query<any>(
-        `SELECT * FROM website_notices WHERE tenant_id = ? ORDER BY is_pinned DESC, published_date DESC LIMIT 10;`,
+        `SELECT * FROM website_notices WHERE tenant_id = ? ORDER BY is_pinned DESC, published_date DESC LIMIT 20;`,
         [tenantId]
       );
       classes = await query<any>(
@@ -214,6 +219,7 @@ export async function GET(req: Request) {
 
     return NextResponse.json({
       config: config || fallback,
+      sections: sections || null,
       notices: notices.length > 0 ? notices : JSON.parse(fallback.notices_json || '[]'),
       classes,
     });
@@ -280,6 +286,46 @@ export async function POST(req: Request) {
             1,
           ]
         );
+
+        if (
+          body.identity_json ||
+          body.messages_json ||
+          body.committee_json ||
+          body.teachers_json ||
+          body.stats_json ||
+          body.govt_links_json ||
+          body.visibility_toggles_json
+        ) {
+          await execute(
+            `INSERT INTO website_sections (
+              tenant_id, identity_json, messages_json, committee_json, teachers_json,
+              notices_json, stats_json, gallery_json, govt_links_json, visibility_toggles_json, updated_at
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now'))
+            ON CONFLICT(tenant_id) DO UPDATE SET
+              identity_json = COALESCE(excluded.identity_json, website_sections.identity_json),
+              messages_json = COALESCE(excluded.messages_json, website_sections.messages_json),
+              committee_json = COALESCE(excluded.committee_json, website_sections.committee_json),
+              teachers_json = COALESCE(excluded.teachers_json, website_sections.teachers_json),
+              notices_json = COALESCE(excluded.notices_json, website_sections.notices_json),
+              stats_json = COALESCE(excluded.stats_json, website_sections.stats_json),
+              gallery_json = COALESCE(excluded.gallery_json, website_sections.gallery_json),
+              govt_links_json = COALESCE(excluded.govt_links_json, website_sections.govt_links_json),
+              visibility_toggles_json = COALESCE(excluded.visibility_toggles_json, website_sections.visibility_toggles_json),
+              updated_at = datetime('now');`,
+            [
+              tenantId,
+              body.identity_json ? JSON.stringify(body.identity_json) : null,
+              body.messages_json ? JSON.stringify(body.messages_json) : null,
+              body.committee_json ? JSON.stringify(body.committee_json) : null,
+              body.teachers_json ? JSON.stringify(body.teachers_json) : null,
+              body.notices_json ? JSON.stringify(body.notices_json) : null,
+              body.stats_json ? JSON.stringify(body.stats_json) : null,
+              body.gallery_json ? JSON.stringify(body.gallery_json) : null,
+              body.govt_links_json ? JSON.stringify(body.govt_links_json) : null,
+              body.visibility_toggles_json ? JSON.stringify(body.visibility_toggles_json) : null,
+            ]
+          );
+        }
       } catch {
         // graceful fallback
       }
@@ -311,6 +357,15 @@ export async function POST(req: Request) {
         // ignore if D1 unbound
       }
       return NextResponse.json({ success: true, id: noticeId });
+    }
+
+    if (action === 'delete_notice' && body.id) {
+      try {
+        await execute(`DELETE FROM website_notices WHERE id = ? AND tenant_id = ?;`, [body.id, tenantId]);
+      } catch {
+        // ignore
+      }
+      return NextResponse.json({ success: true });
     }
 
     if (action === 'submit_admission') {

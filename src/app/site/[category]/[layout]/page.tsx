@@ -67,9 +67,10 @@ export default function SiteCategoryLayoutPage() {
   });
 
   const [notices, setNotices] = useState<WebsiteNoticeItem[]>([
-    { id: '1', title: '2026 Academic Admission & Circular Published', date: '2026-07-30', tag: 'Notice' },
-    { id: '2', title: 'Examination Routine & Admit Card Portal Live', date: '2026-07-28', tag: 'Exam' },
+    { id: '1', title: '২০২৬-২০২৭ শিক্ষাবর্ষে অনলাইন ভর্তি আবেদন চলছে', title_bn: '২০২৬-২০২৭ শিক্ষাবর্ষে অনলাইন ভর্তি আবেদন চলছে', date: '৩০ নভেম্বর ২০২৬', tag: 'ভর্তি' },
+    { id: '2', title: 'বার্ষিক পরীক্ষার সময়সূচি ও প্রবেশপত্র সংগ্রহ বিজ্ঞপ্তি', title_bn: 'বার্ষিক পরীক্ষার সময়সূচি ও প্রবেশপত্র সংগ্রহ বিজ্ঞপ্তি', date: '২৮ নভেম্বর ২০২৬', tag: 'পরীক্ষা' },
   ]);
+  const [sections, setSections] = useState<any>(null);
 
   useEffect(() => {
     let active = true;
@@ -78,6 +79,7 @@ export default function SiteCategoryLayoutPage() {
       .then((data: any) => {
         if (!active || !data) return;
         if (data.config) setConfig(data.config);
+        if (data.sections) setSections(data.sections);
         if (Array.isArray(data.notices) && data.notices.length > 0) {
           setNotices(data.notices);
         }
@@ -120,7 +122,7 @@ export default function SiteCategoryLayoutPage() {
         </div>
       </div>
 
-      <TemplateComponent config={config} notices={notices} />
+      <TemplateComponent config={config} notices={notices} sections={sections} />
     </div>
   );
 }
