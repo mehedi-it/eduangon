@@ -85,11 +85,16 @@ const config: Config = {
         },
         success: '#16A34A',
         warning: '#D97706',
+        'deep-navy': '#150A29',
+        'vibrant-violet': '#7C3AED',
+        'accent-orange': '#FF8C4B',
       },
       fontFamily: {
         sans: ['var(--font-inter)', 'Inter', 'var(--font-noto-serif-bengali)', '"Noto Serif Bengali"', 'system-ui', 'sans-serif'],
         display: ['var(--font-inter)', 'Inter', 'var(--font-plus-jakarta)', '"Plus Jakarta Sans"', 'var(--font-noto-serif-bengali)', '"Noto Serif Bengali"', 'system-ui', 'sans-serif'],
         bangla: ['var(--font-noto-serif-bengali)', '"Noto Serif Bengali"', 'serif'],
+        bengali: ['var(--font-noto-serif-bengali)', '"Noto Serif Bengali"', 'serif'],
+        bn: ['var(--font-noto-serif-bengali)', '"Noto Serif Bengali"', 'serif'],
       },
       fontSize: {
         'headline-xl': ['36px', { lineHeight: '44px', letterSpacing: '-0.02em', fontWeight: '700' }],

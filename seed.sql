@@ -168,3 +168,44 @@ INSERT OR REPLACE INTO fee_collections (
 ('fc-sch-001', 'tenant-school-01', 'std-sch-001', 'fee-head-monthly-sch', 2000.00, 0.00, 0.00, 2000.00, 'bkash', 'TRX-BK-9882194', 'RCP-2026-0081', 'November', '2026', 'paid'),
 ('fc-mad-001', 'tenant-madrasa-01', 'std-mad-001', 'fee-head-mess-mad', 3500.00, 500.00, 0.00, 3000.00, 'nagad', 'TRX-NG-4471920', 'RCP-2026-0082', 'November', '2026', 'paid'),
 ('fc-coa-001', 'tenant-coaching-01', 'std-coa-001', 'fee-head-coaching-full', 18500.00, 0.00, 0.00, 18500.00, 'bkash', 'TRX-BK-1102948', 'RCP-2026-0083', 'November', '2026', 'paid');
+
+-- ===================== WEBSITE CONFIGS & NOTICES =====================
+INSERT OR IGNORE INTO website_configs (
+  id, tenant_id, website_category, active_layout, institution_name, institution_name_bn,
+  eiin_code, board_code, head_name, head_title, head_message, hotline, email, address, address_bn,
+  notices_json, gallery_json, feature_toggles, is_published
+) VALUES
+(
+  'web-cfg-school', 'tenant-school-01', 'high-school', 1,
+  'Agrani Model High School & College', 'অগ্রণী মডেল উচ্চ বিদ্যালয় ও কলেজ',
+  '108421', 'Dhaka Board (Code: 1204)', 'Prof. Md. Shamsul Haque', 'Principal',
+  'We are committed to nurturing scientific curiosity, moral integrity, and NCTB academic excellence for every student.',
+  '+880 1788-326333', 'info@agranimodel.edu.bd', 'House 12, Road 04, Dhanmondi, Dhaka-1205', 'বাড়ি ১২, রোড ০৪, ধানমন্ডি, ঢাকা-১২০৫',
+  '[{"id":"n1","title":"SSC 2026 Model Test Routine Published","date":"2026-07-28","tag":"Exam"},{"id":"n2","title":"Digital Lottery Admission Result Notice","date":"2026-07-25","tag":"Admission"}]',
+  '[]', '{"onlineAdmission":true,"resultLookup":true,"admitCard":true,"bkashPayment":true}', 1
+),
+(
+  'web-cfg-madrasa', 'tenant-madrasa-01', 'qawmi-madrasah', 1,
+  'Jamia Islamia Darul Uloom Madrasa & Yateemkhana', 'জামিয়া ইসলামিয়া দারুল উলূম মাদরাসা ও এতিমখানা',
+  '412090', 'Befaq Code: 4120', 'Maulana Mufti Abdur Rahman', 'Muhtamim',
+  'Dedicated to authentic Dars-e-Nizami scholarship, Hifzul Quran perfection, and compassionate residential care for Yateem students.',
+  '+880 1788-326333', 'contact@darululoom.edu.bd', 'Mirpur-11, Pallabi, Dhaka-1216', 'মিরপুর-১১, পল্লবী, ঢাকা-১২১৬',
+  '[{"id":"m1","title":"Befaq 1448 Hijri Registration Deadline","date":"2026-07-29","tag":"Befaq"},{"id":"m2","title":"Lillah Boarding & Zakat Distribution Report","date":"2026-07-24","tag":"Lillah"}]',
+  '[]', '{"onlineAdmission":true,"resultLookup":true,"admitCard":true,"bkashPayment":true}', 1
+),
+(
+  'web-cfg-coaching', 'tenant-coaching-01', 'coaching', 1,
+  'Apex Medical & University Admission Coaching', 'অ্যাপেক্স মেডিকেল ও ভার্সিটি ভর্তি কোচিং',
+  'COACH-104', 'Center Code: 104', 'Dr. Tanvir Ahmed', 'Executive Director',
+  'Empowering admission aspirants with OMR precision testing, central multi-branch merit tracking, and top university mentorship.',
+  '+880 1788-326333', 'admissions@apexcoaching.edu.bd', '32 Green Road, Farmgate, Dhaka-1215', '৩২ গ্রীন রোড, ফার্মগেট, ঢাকা-১২১৫',
+  '[{"id":"c1","title":"Medical & DU Ka Unit OMR Merit List Published","date":"2026-07-30","tag":"OMR Result"},{"id":"c2","title":"Free Orientation Seminar for HSC-26 Batch","date":"2026-07-26","tag":"Seminar"}]',
+  '[]', '{"onlineAdmission":true,"resultLookup":true,"admitCard":true,"bkashPayment":true}', 1
+);
+
+INSERT OR IGNORE INTO website_notices (id, tenant_id, title, title_bn, category, published_date, is_pinned) VALUES
+('wn-01', 'tenant-school-01', 'Annual Science Fair & ICT Olympiad 2026', 'বার্ষিক বিজ্ঞান মেলা ও আইসিটি অলিম্পিয়াড ২০২৬', 'academic', '2026-07-30', 1),
+('wn-02', 'tenant-school-01', 'Half-Yearly Exam Admit Card Collection', 'অর্ধবার্ষিক পরীক্ষার প্রবেশপত্র সংগ্রহ', 'exam', '2026-07-28', 0),
+('wn-03', 'tenant-madrasa-01', 'New Hifz & Kitab Department Admission Open', 'নতুন হিফজ ও কিতাব বিভাগে ভর্তি চলছে', 'admission', '2026-07-30', 1),
+('wn-04', 'tenant-madrasa-01', 'Special Dua & Zakat Iftar Mahfil', 'বিশেষ দোয়া ও যাকাত ফান্ড প্রতিবেদন', 'lillah', '2026-07-27', 0),
+('wn-05', 'tenant-coaching-01', 'Weekly OMR Model Test #14 Central Merit List', 'সাপ্তাহিক ওএমআর মডেল টেস্ট #১৪ কেন্দ্রীয় মেধাতালিকা', 'result', '2026-07-30', 1);

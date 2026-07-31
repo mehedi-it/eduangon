@@ -72,6 +72,11 @@
   }
 }
 
+.font-bn,
+.bengali-font {
+  font-family: var(--font-noto-serif-bengali), 'Noto Serif Bengali', serif;
+}
+
 /* Material Symbols Outlined Fallback Styling */
 .material-symbols-outlined {
   font-family: 'Material Symbols Outlined', system-ui, sans-serif;

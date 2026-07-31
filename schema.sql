@@ -657,6 +657,42 @@ CREATE TABLE IF NOT EXISTS bed_allocations (
   created_at TEXT DEFAULT (datetime('now'))
 );
 
+-- 4. Public Website & Theme Studio Configs (All Editions)
+CREATE TABLE IF NOT EXISTS website_configs (
+  id TEXT PRIMARY KEY DEFAULT (lower(hex(randomblob(16)))),
+  tenant_id TEXT UNIQUE NOT NULL REFERENCES tenants(id),
+  website_category TEXT NOT NULL DEFAULT 'high-school' CHECK(website_category IN ('kg-school','high-school','college','coaching','alia-madrasah','qawmi-madrasah','modern-islamic')),
+  active_layout INTEGER NOT NULL DEFAULT 1 CHECK(active_layout IN (1, 2, 3)),
+  institution_name TEXT,
+  institution_name_bn TEXT,
+  eiin_code TEXT,
+  board_code TEXT,
+  head_name TEXT,
+  head_title TEXT,
+  head_message TEXT,
+  hotline TEXT,
+  email TEXT,
+  address TEXT,
+  address_bn TEXT,
+  notices_json TEXT DEFAULT '[]',
+  gallery_json TEXT DEFAULT '[]',
+  feature_toggles TEXT DEFAULT '{"onlineAdmission":true,"resultLookup":true,"admitCard":true,"bkashPayment":true}',
+  is_published INTEGER DEFAULT 1,
+  updated_at TEXT DEFAULT (datetime('now'))
+);
+
+CREATE TABLE IF NOT EXISTS website_notices (
+  id TEXT PRIMARY KEY DEFAULT (lower(hex(randomblob(16)))),
+  tenant_id TEXT NOT NULL REFERENCES tenants(id),
+  title TEXT NOT NULL,
+  title_bn TEXT,
+  category TEXT DEFAULT 'general',
+  published_date TEXT DEFAULT (date('now')),
+  attachment_url TEXT,
+  is_pinned INTEGER DEFAULT 0,
+  created_at TEXT DEFAULT (datetime('now'))
+);
+
 -- ===================== INDEXES =============================
 CREATE INDEX IF NOT EXISTS idx_users_tenant ON users(tenant_id);
 CREATE INDEX IF NOT EXISTS idx_students_tenant ON students(tenant_id);
