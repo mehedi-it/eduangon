@@ -1,0 +1,16 @@
+name = "eduangon"
+main = ".open-next/worker.js"
+compatibility_date = "2024-12-30"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = ".open-next/assets"
+binding = "ASSETS"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "eduangon-db"
+database_id = "d97ef479-f29b-428d-92c1-57109865ef2d"
+
+[vars]
+NEXT_PUBLIC_DEFAULT_EDITION = "school"

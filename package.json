@@ -1,0 +1,45 @@
+{
+  "name": "eduangon",
+  "version": "1.0.0",
+  "private": true,
+  "description": "An all-in-one multi-stream educational ERP and school, madrasa, and coaching management web software application. Designed and developed by Mehedi It Solution (https://mehediit.com | Hotline: 01788326333) with clean, lightweight code, mobile-first responsiveness, and white-label customization support. Engineered for fast performance, SEO readiness, and seamless compatibility across modern hosting environments (PHP 7.4 through PHP 8.5 for WordPress products).",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "build:worker": "opennextjs-cloudflare build",
+    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "start": "next start",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "db:migrate": "wrangler d1 execute eduangon-db --local --file=./schema.sql",
+    "db:migrate:prod": "wrangler d1 execute eduangon-db --file=./schema.sql"
+  },
+  "dependencies": {
+    "clsx": "^2.1.1",
+    "date-fns": "^4.1.0",
+    "lucide-react": "^0.454.0",
+    "next": "^16.4.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwind-merge": "^2.5.4",
+    "zustand": "^5.0.1"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261031.1",
+    "@opennextjs/cloudflare": "^1.20.19",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "autoprefixer": "^10.4.20",
+    "esbuild": "^0.25.0",
+    "eslint": "^10.16.0",
+    "eslint-config-next": "^16.4.6",
+    "postcss": "^8.4.47",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "wrangler": "^4.169.0"
+  },
+  "author": "Mehedi It Solution",
+  "homepage": "https://mehediit.com"
+}
