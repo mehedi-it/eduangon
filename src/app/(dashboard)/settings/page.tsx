@@ -13,9 +13,12 @@ import {
   Building2,
   BookMarked,
   Target,
+  Download,
+  Upload,
 } from 'lucide-react';
 import { useEdition } from '@/context/EditionContext';
 import { Edition } from '@/lib/editions';
+import { exportFullBackupJson, restoreFullBackupJson } from '@/lib/syncEngine';
 
 export default function SettingsPage() {
   const { edition, setEdition, editionConfig, tenant } = useEdition();
@@ -288,6 +291,53 @@ export default function SettingsPage() {
           </button>
         </div>
       </form>
+
+      {/* Offline Backup & Restore */}
+      <section className="card p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 className="text-base font-bold text-[#0F172A]">Offline Backup &amp; Restore</h2>
+          <p className="text-sm text-[#475569] mt-0.5">
+            Download all local IndexedDB records as a JSON backup or restore from a saved file.
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center gap-3 shrink-0">
+          <button
+            type="button"
+            onClick={async () => {
+              const json = await exportFullBackupJson();
+              const blob = new Blob([json], { type: 'application/json' });
+              const url = URL.createObjectURL(blob);
+              const a = document.createElement('a');
+              a.href = url;
+              a.download = `eduangon-backup-${new Date().toISOString().slice(0, 10)}.json`;
+              a.click();
+              URL.revokeObjectURL(url);
+              setToast('Full JSON backup downloaded!');
+            }}
+            className="btn-primary inline-flex items-center gap-2 py-2.5 px-4"
+          >
+            <Download className="w-4 h-4" />
+            <span>Download Full JSON Backup</span>
+          </button>
+          <label className="btn-secondary inline-flex items-center gap-2 py-2.5 px-4 cursor-pointer">
+            <Upload className="w-4 h-4" />
+            <span>Restore Backup</span>
+            <input
+              type="file"
+              accept=".json,application/json"
+              className="hidden"
+              onChange={async (e) => {
+                const f = e.target.files?.[0];
+                if (f) {
+                  const count = await restoreFullBackupJson(await f.text());
+                  setToast(`Restored ${count} local records from backup!`);
+                }
+                e.target.value = '';
+              }}
+            />
+          </label>
+        </div>
+      </section>
     </div>
   );
 }

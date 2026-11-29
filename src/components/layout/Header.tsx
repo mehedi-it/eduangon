@@ -127,17 +127,17 @@ export default function Header() {
             URL.revokeObjectURL(url);
           }}
           title="Download Full JSON Backup"
-          className="hidden 2xl:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 text-xs font-semibold transition-colors"
+          className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 text-xs font-semibold transition-colors"
         >
           <Download className="w-3.5 h-3.5" />
-          <span>Backup</span>
+          <span className="hidden md:inline">Backup</span>
         </button>
         <label
           title="Restore Full JSON Backup"
-          className="hidden 2xl:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 text-xs font-semibold transition-colors cursor-pointer"
+          className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 text-xs font-semibold transition-colors cursor-pointer"
         >
           <Upload className="w-3.5 h-3.5" />
-          <span>Restore</span>
+          <span className="hidden md:inline">Restore</span>
           <input
             type="file"
             accept=".json,application/json"
