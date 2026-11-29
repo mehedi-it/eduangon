@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { EditionProvider } from '@/context/EditionContext';
 import { AuthProvider } from '@/context/AuthContext';
+import PwaRegistrar from '@/components/pwa/PwaRegistrar';
 
 export const metadata: Metadata = {
   title: 'EduAngon (এডুঅঙ্গন) — All-in-One Educational ERP | Mehedi IT Solution',
@@ -13,6 +14,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="bn" suppressHydrationWarning className="light">
       <head>
+        <link rel="manifest" href="/manifest.webmanifest" />
+        <meta name="theme-color" content="#7C3AED" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <link rel="apple-touch-icon" href="/pwa-192x192.svg" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
@@ -23,6 +28,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="bg-[#F8FAFC] font-sans text-[#0F172A] text-base antialiased">
         <AuthProvider>
           <EditionProvider>
+            <PwaRegistrar />
             {children}
           </EditionProvider>
         </AuthProvider>

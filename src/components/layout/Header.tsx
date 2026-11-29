@@ -11,17 +11,27 @@ import {
   BookMarked,
   Target,
   LogOut,
+  Download,
+  RefreshCw,
+  WifiOff,
+  CheckCircle2,
+  Upload,
 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useSidebarStore } from '@/lib/sidebarStore';
 import { useEdition } from '@/context/EditionContext';
 import { useAuth } from '@/context/AuthContext';
+import { usePwaInstall } from '@/hooks/usePwaInstall';
+import { useSyncStatus } from '@/hooks/useSyncStatus';
+import { exportFullBackupJson, restoreFullBackupJson } from '@/lib/syncEngine';
 
 export default function Header() {
   const router = useRouter();
   const { toggle } = useSidebarStore();
   const { edition, setEdition, editionConfig } = useEdition();
   const { user, logout } = useAuth();
+  const { canInstall, promptInstall } = usePwaInstall();
+  const { status: syncStatus, pendingCount, syncNow } = useSyncStatus();
 
   const handleLogout = () => {
     logout();
@@ -59,6 +69,86 @@ export default function Header() {
 
       {/* Right Actions */}
       <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+        {canInstall && (
+          <button
+            type="button"
+            onClick={() => void promptInstall()}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#F5F3FF] border border-[#EDE9FE] text-[#7C3AED] hover:bg-[#EDE9FE] text-xs font-semibold transition-colors"
+            title="Install EduAngon as an offline app"
+          >
+            <Download className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">Install App</span>
+          </button>
+        )}
+
+        <button
+          type="button"
+          onClick={() => void syncNow()}
+          title="Click to sync pending offline changes now"
+          className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-semibold transition-colors ${
+            syncStatus === 'offline'
+              ? 'bg-amber-50 border-amber-300 text-amber-800'
+              : syncStatus === 'syncing'
+              ? 'bg-[#F5F3FF] border-[#EDE9FE] text-[#7C3AED]'
+              : 'bg-emerald-50 border-emerald-200 text-emerald-700'
+          }`}
+        >
+          {syncStatus === 'offline' ? (
+            <>
+              <WifiOff className="w-3.5 h-3.5" />
+              <span className="hidden md:inline">Offline Mode ({pendingCount} Pending)</span>
+              <span className="md:hidden">{pendingCount}</span>
+            </>
+          ) : syncStatus === 'syncing' ? (
+            <>
+              <RefreshCw className="w-3.5 h-3.5 animate-spin" />
+              <span className="hidden md:inline">Syncing...</span>
+            </>
+          ) : (
+            <>
+              <CheckCircle2 className="w-3.5 h-3.5" />
+              <span className="hidden md:inline">
+                Online &amp; Synced{pendingCount > 0 ? ` (${pendingCount})` : ''}
+              </span>
+            </>
+          )}
+        </button>
+
+        <button
+          type="button"
+          onClick={async () => {
+            const json = await exportFullBackupJson();
+            const blob = new Blob([json], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `eduangon-backup-${new Date().toISOString().slice(0, 10)}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+          }}
+          title="Download Full JSON Backup"
+          className="hidden 2xl:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 text-xs font-semibold transition-colors"
+        >
+          <Download className="w-3.5 h-3.5" />
+          <span>Backup</span>
+        </button>
+        <label
+          title="Restore Full JSON Backup"
+          className="hidden 2xl:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 text-xs font-semibold transition-colors cursor-pointer"
+        >
+          <Upload className="w-3.5 h-3.5" />
+          <span>Restore</span>
+          <input
+            type="file"
+            accept=".json,application/json"
+            className="hidden"
+            onChange={async (e) => {
+              const f = e.target.files?.[0];
+              if (f) await restoreFullBackupJson(await f.text());
+              e.target.value = '';
+            }}
+          />
+        </label>
         {/* Edition Quick-Switch Pills (Desktop) */}
         <div className="hidden xl:flex items-center gap-1 bg-[#F8FAFC] p-1 rounded-lg border border-[#E2E8F0]">
           <button
