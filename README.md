@@ -1,72 +1,130 @@
-# EduAngon — Multi-Stream Educational ERP & School Management Software
+# EduAngon (এডুঅঙ্গন) — Multi-Stream Educational & Coaching ERP
 
-> An all-in-one multi-stream educational ERP and school, madrasa, and coaching management web software application. Designed and developed by Mehedi It Solution (https://mehediit.com | Hotline: 01788326333) with clean, lightweight architecture, mobile-first responsiveness, white-label branding, and broad PHP 7.4–8.5 / modern cloud compatibility.
->
-> 🔗 **Live Cloudflare Production Demo:** [https://eduangon.mehedi-it-solution.workers.dev](https://eduangon.mehedi-it-solution.workers.dev)
+> **Unified School, Madrasah & Coaching Center Management Platform** — Engineered by **[Mehedi IT Solution](https://mehediit.com)** (`mehediit.com`) on Next.js 16 + Cloudflare Workers.
 
----
+[![Next.js 16](https://img.shields.io/badge/Next.js-16.4-000000?style=flat-square&logo=nextdotjs&logoColor=white)](https://nextjs.org/)
+[![React 19](https://img.shields.io/badge/React-19.3-61DAFB?style=flat-square&logo=react&logoColor=0F172A)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-7.0-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers%20(OpenNext)-F38020?style=flat-square&logo=cloudflare&logoColor=white)](https://opennext.js.org/cloudflare)
+[![Cloudflare D1](https://img.shields.io/badge/Database-D1%20SQLite-0051C3?style=flat-square&logo=sqlite&logoColor=white)](https://developers.cloudflare.com/d1/)
+[![Offline-First PWA](https://img.shields.io/badge/PWA-100%25%20Offline--First-7C3AED?style=flat-square)](https://web.dev/progressive-web-apps/)
+[![CI/CD](https://img.shields.io/badge/CI%2FCD-GitHub%20Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)](https://github.com/mehedi-it/eduangon/actions)
 
-## Project Overview
+### Live Production Demo & 1-Click HR Access
 
-EduAngon (এডুঅঙ্গন) is a modern cloud educational management ERP designed to streamline school, madrasa, and coaching center operations under a single unified architecture. It solves the fragmentation of academic records, attendance logs, and financial bookkeeping by strictly isolating operational editions (General Academic School, Islamic Madrasa, and Professional Coaching Center).
+- **Live Production URL:** **[https://eduangon.mehedi-it-solution.workers.dev/](https://eduangon.mehedi-it-solution.workers.dev/)**
+- **Public Source Repository:** **[https://github.com/mehedi-it/eduangon](https://github.com/mehedi-it/eduangon)**
 
-Built with Next.js 15, Tailwind CSS, Lucide icons, and serverless Cloudflare Workers with D1 SQL database integration, EduAngon delivers instant performance, Bengali SMS notifications, tuition fee billing, student report card generation, and teacher payroll tracking with zero maintenance overhead.
+The root entry (`/`) opens directly on the **Unified Royal Purple Login Gate** with stream selection (`School`, `Madrasa`, `Coaching`) and **1-Click Demo Role Login** buttons:
 
----
-
-## Target Audience
-
-- **Primary,** — Primary, secondary, and higher secondary schools and colleges
-- **Islamic** — Islamic religious educational institutions, madrasas, and hifz academies
-- **University** — University admission coaching centers and academic tuition networks
-- **Educational** — Educational trust boards and multi-branch school systems
-- **School** — School administration committees and academic principals
-
----
-
-## Core Capabilities & Key Features
-
-- Strictly isolated edition support for General Schools, Islamic Madrasas, and Coaching Centers
-- Complete student admissions, attendance tracking, exam grading, and report cards
-- Teacher management, class timetable scheduling, and salary disbursement tracking
-- Tuition fee invoice generation with Bengali SMS alerts and receipt printing
-- Built with Next.js 15, Tailwind CSS, Lucide icons, and Cloudflare D1/Workers architecture
+| Role | Demo Email | Access Scope & Capabilities |
+| :--- | :--- | :--- |
+| **Principal / Admin** | `principal@eduangon.com` | Executive Dashboard, Admissions, Exam Results, HR Payroll, Settings & Super-Admin |
+| **Teacher / Faculty** | `teacher@eduangon.com` | Class Routine, Daily Attendance, OMR Scanner & Marksheet Grading |
+| **Accountant / Staff** | `accounts@eduangon.com` | Monthly Tuition Fee Collection, Due Tracking, Lillah Fund & Receipt Printing |
 
 ---
 
-## 1-Click HR Demo Roles
+## Executive Summary & Target Audience
 
-Visit the [Live Cloudflare Production Demo](https://eduangon.mehedi-it-solution.workers.dev) and use the **1-Click Demo Role Login** on the authentication screen:
+**Target Audience:** Primary/secondary schools, Qawmi & Alia madrasahs, colleges, and academic coaching centers across Bangladesh.
 
-- **Principal / Super Admin** (`principal@eduangon.com`) — Full Institution & Multi-Edition Control
-- **Teacher / Faculty** (`teacher@eduangon.com`) — Attendance, Timetable & Exam Grading
-- **Accountant / Staff** (`accounts@eduangon.com`) — Tuition Fees, Invoices & Payroll
+Most educational ERPs force institutions into rigid single-stream templates that break when applied to madrasahs (Hifz, Lillah fund, residential dormitory, Hijri sessions) or coaching centers (batch scheduling, OMR negative marking, monthly fee collection). **EduAngon (এডুঅঙ্গন)** isolates **School**, **Madrasa**, and **Coaching** workflows inside one edge-deployed Next.js 16 platform with **Bangla-first `Noto Serif Bengali` typography** and **Offline-First PWA** resilience.
 
 ---
 
-## Installation & Setup
+## Core Modules & Feature Matrix
 
-1. Clone the repository to your environment.
-2. Run `npm.cmd install` to install all dependencies.
-3. Apply database schema via `npx wrangler d1 execute eduangon-db --local --file=./schema.sql`.
-4. Start the local development server with `npm.cmd run dev` or build for production with `npm.cmd run build`.
-
----
-
-## Technical Specifications & Compatibility
-
-- **WordPress / PHP Compatibility:** PHP 7.4 through PHP 8.5 (WordPress products)
-- **Modern Cloud Architecture:** Serverless Cloudflare Workers, D1 SQL, Vite, Next.js (Web applications)
-- **Responsive Standard:** Mobile-first, fluid typography, cross-browser compatibility
-- **Lead Developer & Maintainer:** [@mdmehedisheikh](https://github.com/mdmehedisheikh)
-- **Repository & Code Owner:** [@mehedi-it](https://github.com/mehedi-it)
+| Stream / Module | Key Capabilities |
+| :--- | :--- |
+| **Academic School & College** | Digital admission, class/section routines, attendance, GPA marksheets, admit cards, ID cards & certificates |
+| **Madrasa & Residential** | Hijri session tracking, Hifz progress logs, dormitory/boarding allocation, out-pass & Lillah fund ledger |
+| **Coaching & Admission** | Batch scheduling, OMR optical sheet scanner with negative marking, merit lottery & teacher honorarium |
+| **Fee Collection & Payroll** | Automated monthly tuition billing, due alerts, receipt printing, staff & faculty payroll |
+| **Offline PWA & Backup** | Service Worker app-shell caching, Dexie.js IndexedDB mirror, `<1ms` student search & JSON backup/restore |
 
 ---
 
-## Author & Commercial Support
+## Why Choose EduAngon? (vs. Traditional Software)
 
-- **Author & Copyright:** Copyright © **Mehedi It Solution** ([https://mehediit.com](https://mehediit.com)). All rights reserved.
-- **Official Website:** [https://mehediit.com](https://mehediit.com)
-- **Product & Commercial Hotline:** +880 1788-326333
-- **Primary Contributor:** [mdmehedisheikh](https://github.com/mdmehedisheikh) (`68647438+mdmehedisheikh@users.noreply.github.com`)
-- **Technical Support:** Dedicated white-label customization and commercial support available via Mehedi It Solution.
+| Capability | Traditional PHP / Legacy School ERP | EduAngon Edge PWA |
+| :--- | :--- | :--- |
+| **Multi-Stream Isolation** | Separate software needed for School vs. Coaching | **3 Isolated Editions** (`School`, `Madrasa`, `Coaching`) in one app |
+| **Bangla Readability** | Cramped 12px–13px fallback fonts | **Standardized `16px+` `Noto Serif Bengali`** + `Inter` typography |
+| **Offline Continuity** | Fails completely during rural/campus outages | **Service Worker + Dexie.js** local cache & outbox sync |
+| **Edge Performance & Cost** | Slow shared cPanel hosting (`$10–$50/mo`) | **Global Cloudflare Workers Edge** (`$0/mo` free-tier optimized) |
+| **Disaster Recovery** | Manual phpMyAdmin exports | **1-Click Full JSON Backup & Restore** in header & `/settings` |
+
+---
+
+## System & Offline-First Sync Architecture
+
+```mermaid
+flowchart LR
+    UI["Next.js 16 App Router UI"] <--> RAM["<1ms In-Memory RAM Student Search Index"]
+    RAM <--> IDB["Dexie.js IndexedDB Mirror + sync_queue Outbox"]
+    SW["Custom Service Worker (sw.js App Shell Cache)"] --> UI
+    IDB -- "5-Min Batched Flush / Online Event / Sync Now" --> API["POST /api/sync (Next.js Edge Route)"]
+    API --> D1["Single-Transaction db.batch() -> Cloudflare D1 SQLite"]
+```
+
+---
+
+## End-to-End CI/CD & Deployment Pipeline
+
+```mermaid
+flowchart LR
+    DEV["Developer Commit"] --> GH["GitHub main Branch"]
+    GH --> ACT["GitHub Actions (Node 22)"]
+    ACT --> TC["npm run typecheck (tsc --noEmit)"]
+    TC --> BUILD["opennextjs-cloudflare build (Next.js 16 Turbopack)"]
+    BUILD --> MIG["wrangler d1 execute --remote (migrations)"]
+    MIG --> DEPLOY["opennextjs-cloudflare deploy -> Cloudflare Workers"]
+    DEPLOY --> PWA["Installable PWA Clients (Desktop & Mobile)"]
+```
+
+---
+
+## Complete Technical Stack & Folder Structure
+
+- **Frontend:** Next.js 16.4 (App Router), React 19, TypeScript 7, Tailwind CSS v4, Lucide Icons
+- **PWA & Offline Sync:** Web App Manifest (`manifest.webmanifest`), custom `public/sw.js`, `usePwaInstall`, Dexie.js 4, 5-minute batched outbox sync, JSON backup/restore
+- **Edge Backend:** `@opennextjs/cloudflare` on Cloudflare Workers, Cloudflare D1 (SQLite)
+
+```text
+EduAngon/
+├── .github/workflows/deploy.yml   # Node 22 + OpenNext Cloudflare CI/CD
+├── public/                        # manifest.webmanifest, sw.js, PWA SVG icons
+├── schema.sql & seed.sql          # Multi-edition D1 SQLite schema & seed
+└── src/
+    ├── app/
+    │   ├── page.tsx               # Mandatory Unified Royal Purple Login Gate (/)
+    │   ├── (dashboard)/           # AuthGuard-protected ERP modules & /settings backup
+    │   └── api/                   # students, attendance, fees, setup, sync (D1 batch)
+    ├── db/                        # localDb.ts (Dexie) + searchIndex.ts
+    ├── hooks/                     # usePwaInstall.ts + useSyncStatus.ts
+    └── lib/                       # db.ts, editions.ts, syncEngine.ts
+```
+
+---
+
+## Local Development & Deployment Quick Start
+
+```bash
+# 1. Install dependencies
+npm install
+
+# 2. Typecheck & build OpenNext Cloudflare bundle
+npm run typecheck
+npx opennextjs-cloudflare build
+
+# 3. Deploy to Cloudflare Workers
+npx opennextjs-cloudflare deploy
+```
+
+---
+
+## Engineering & Brand Credits
+
+- **Built & Maintained by:** **[Mehedi IT Solution](https://mehediit.com)** | Hotline: `01788326333`
+- **Lead Architect:** **[Md Mehedi Sheikh](https://github.com/mdmehedisheikh)**
